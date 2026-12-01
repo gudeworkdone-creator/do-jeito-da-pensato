@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prévia da compra · Primeiro Passo</title>
+<style>
+:root{
+  --paper:#FFF6F7;--blush:#F7DDE2;--rose:#E0457B;--rose-d:#B42D5C;--plum:#3A1F2B;--cocoa:#86656C;--line:#EFD3D9;--tarja:#FFF1BF;--ok:#2E8B57;--okbg:#E7F5EC;
+  --display:'Gloock',Georgia,serif;--script:'Allura',cursive;--body:'Figtree',system-ui,sans-serif;--tarjaf:'Lora',Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#EBDDE0;font-family:var(--body);color:var(--plum);line-height:1.5;-webkit-font-smoothing:antialiased}
+.top{position:sticky;top:0;z-index:5;background:var(--plum);color:#F7A9C2;text-align:center;font-size:.82rem;padding:calc(10px + env(safe-area-inset-top)) 12px 10px}
+.top a{color:#F7A9C2;text-decoration:none}
+.top small{display:block;color:#fff;opacity:.85;margin-top:2px}
+.page{max-width:460px;margin:0 auto;padding:22px 16px calc(40px + env(safe-area-inset-bottom))}
+.steps-dots{display:flex;gap:6px;justify-content:center;margin:2px 0 18px}
+.steps-dots i{width:26px;height:3px;border-radius:3px;background:rgba(58,31,43,.15)}
+.steps-dots i.on{background:var(--rose)}
+.label{font-family:var(--tarjaf);font-style:italic;color:var(--cocoa);text-align:center;margin-bottom:10px;text-wrap:balance}
+.screen{background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 16px 40px -18px rgba(58,31,43,.35)}
+.view{display:none}
+.view.on{display:block;animation:entra .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes entra{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.head{background:var(--blush);padding:18px;text-align:center}
+.head .script{font-family:var(--script);color:#C2306A;-webkit-text-stroke:.5px #C2306A;font-size:2rem;line-height:1.1;white-space:nowrap}
+.head .name{font-family:var(--display);font-size:1.3rem}
+.body{padding:18px}
+.prod{display:flex;gap:12px;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.thumb{width:54px;height:54px;border-radius:14px;background:var(--blush);flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:1.3rem;color:var(--rose-d)}
+.prod b{display:block}
+.prod span{font-size:.84rem;color:var(--cocoa)}
+.prod .p{margin-left:auto;font-weight:800;white-space:nowrap}
+.field{border:1px solid var(--line);border-radius:12px;padding:12px;font-size:.85rem;color:#B9A5AA;margin-top:8px}
+.bump{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;border:2px dashed #E9A9BD;border-radius:16px;padding:14px;margin-top:14px;background:#FFF9FA;transition:border-color .2s,background .2s}
+.bump[aria-checked="true"]{border-style:solid;border-color:var(--rose);background:#FFF0F4}
+.bump .row{display:flex;gap:12px;align-items:flex-start}
+.box{width:22px;height:22px;border:2px solid var(--rose);border-radius:6px;flex:0 0 auto;margin-top:1px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.85rem;font-weight:800;transition:background .2s}
+.bump[aria-checked="true"] .box{background:var(--rose)}
+.bump[aria-checked="true"] .box::after{content:"✓"}
+.bump .t{font-weight:800;font-size:.95rem}
+.bump .tag{display:inline-block;background:var(--rose);color:#fff;font-size:.66rem;font-weight:800;padding:2px 8px;border-radius:999px;margin-top:4px}
+.bump p{font-size:.84rem;color:var(--cocoa);margin-top:6px;text-wrap:pretty}
+.bump .price{font-weight:800;color:var(--rose-d);margin-top:6px}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;font-weight:800}
+.total b{font-family:var(--display);font-weight:400;font-size:1.7rem}
+.btn{display:block;width:100%;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:1.02rem;color:#fff;padding:16px;border-radius:14px;margin-top:14px;background:var(--ok);text-align:center;text-decoration:none}
+.btn.pink{border-radius:999px;background:linear-gradient(135deg,#EC5C90,#B42D5C);box-shadow:0 12px 24px -12px rgba(180,45,92,.8)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible,.no:focus-visible,.bump:focus-visible{outline:3px solid var(--plum);outline-offset:3px}
+.no{display:block;margin:14px auto 0;background:none;border:0;font:inherit;font-size:.88rem;color:var(--cocoa);text-decoration:underline;cursor:pointer}
+.safe{font-size:.75rem;color:var(--cocoa);text-align:center;margin-top:8px}
+.ok{background:var(--okbg);color:var(--ok);font-weight:800;font-size:.86rem;text-align:center;padding:11px}
+.tarja{display:table;font-family:var(--tarjaf);font-weight:500;background:var(--tarja);padding:4px 11px 5px;margin:0 0 12px -2px;transform:rotate(-1.4deg)}
+h2{font-family:var(--display);font-weight:400;font-size:1.65rem;line-height:1.15;margin-bottom:12px;text-wrap:balance}
+.vid{aspect-ratio:16/10;background:linear-gradient(165deg,#4a2b38,#26141b);border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.82rem;margin:12px 0;max-width:100%}
+.txt{font-size:.92rem;text-wrap:pretty}
+ul.c{margin-top:10px}
+ul.c li{list-style:none;padding:8px 0 8px 26px;position:relative;font-size:.9rem;border-bottom:1px solid var(--line)}
+ul.c li::before{content:"♥";position:absolute;left:4px;top:7px;color:var(--rose)}
+.price-big{text-align:center;margin-top:16px}
+.price-big b{font-family:var(--display);font-weight:400;font-size:2.2rem;display:block;line-height:1}
+.price-big span{font-size:.8rem;color:var(--cocoa)}
+.done{text-align:center;padding:28px 18px}
+.done .heart{font-size:2.2rem;color:var(--rose)}
+.resumo{margin-top:16px;text-align:left}
+.resumo div{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 0;border-top:1px solid var(--line)}
+.resumo b{font-size:.95rem}
+.resumo em{font-style:normal;font-weight:800;white-space:nowrap;text-align:right}
+.resumo span{grid-column:1/-1;font-size:.84rem;color:var(--cocoa);text-wrap:pretty}
+.resumo .pend{display:inline-block;background:var(--tarja);font-size:.72rem;padding:1px 7px;border-radius:6px;margin-left:4px;color:var(--plum)}
+.again{display:flex;gap:10px;margin-top:18px}
+.again a,.again button{flex:1}
+@media (prefers-reduced-motion:reduce){.view.on{animation:none}}
+</style>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F7DDE2">
+<meta name="format-detection" content="telephone=no">
+<link rel="preload" href="fonts/allura-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/gloock-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Gloock';font-style:normal;font-weight:400;font-display:block;src:url(fonts/gloock-400.woff2) format('woff2')}
+@font-face{font-family:'Allura';font-style:normal;font-weight:400;font-display:block;src:url(fonts/allura-400.woff2) format('woff2')}
+@font-face{font-family:'Lora';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/lora-500.woff2) format('woff2')}
+@font-face{font-family:'Lora';font-style:italic;font-weight:500;font-display:swap;src:url(fonts/lora-500-italic.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/figtree-var.woff2) format('woff2')}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}a,button{-webkit-tap-highlight-color:transparent}</style>
+</head>
+<body>
+<div class="top"><a href="curso.html">← voltar pra página do curso</a><small>prévia da compra · nada é cobrado</small></div>
+<div class="page">
+  <div class="steps-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+
+  <!-- 1. CHECKOUT -->
+  <section class="view on" id="v1" aria-label="Checkout">
+    <p class="label">Assim fica a tela de pagamento na Kiwify</p>
+    <div class="screen">
+      <div class="head"><div class="script">Do Jeito da Pensato</div><div class="name">Primeiro Passo</div></div>
+      <div class="body">
+        <div class="prod"><div class="thumb">PP</div><div><b>Primeiro Passo</b><span>Turma fundadora</span></div><span class="p">R$ 67</span></div>
+        <div class="field">Nome completo</div>
+        <div class="field">E-mail</div>
+        <div class="field">WhatsApp</div>
+
+        <button class="bump" type="button" role="checkbox" aria-checked="false" data-v="19.90">
+          <span class="row"><span class="box"></span><span>
+            <span class="t">Roteiros prontos "comenta que te mando o link"</span><br>
+            <span class="tag">recomendado pela Sthe</span>
+            <p>30 roteiros de vídeo, 50 começos de vídeo que prendem e respostas prontas pro direct, no meu jeitinho de falar. É só adaptar e postar.</p>
+            <span class="price">+ R$ 19,90</span>
+          </span></span>
+        </button>
+
+        <button class="bump" type="button" role="checkbox" aria-checked="false" data-v="14.90">
+          <span class="row"><span class="box"></span><span>
+            <span class="t">Modelos de stories que vendem</span>
+            <p>20 modelos prontos no Canva, com a sua cara: link, enquete, "chegou aqui em casa", antes e depois.</p>
+            <span class="price">+ R$ 14,90</span>
+          </span></span>
+        </button>
+
+        <div class="total"><span>Total</span><b id="total">R$ 67,00</b></div>
+        <button class="btn" type="button" data-go="2">Finalizar compra</button>
+        <p class="safe">🔒 Pagamento seguro · Pix ou cartão em até 5x</p>
+      </div>
+    </div>
+    <p class="label" style="margin-top:14px">Toque nos extras pra ver o total mudar</p>
+  </section>
+
+  <!-- 2. UPSELL -->
+  <section class="view" id="v2" aria-label="Oferta depois da compra">
+    <p class="label">Logo depois de pagar, a aluna vê isso</p>
+    <div class="screen">
+      <div class="ok">✓ Compra confirmada! O acesso já está no seu e-mail</div>
+      <div class="body">
+        <span class="tarja">Espera, meu bem, só um minutinho 💖</span>
+        <h2>Quer que eu olhe o seu perfil com você?</h2>
+        <div class="vid">▶ vídeo curtinho da Sthe</div>
+        <p class="txt">Todo mês eu faço um encontro ao vivo só com quem entrou aqui, olhando perfis de alunas na hora: bio, stories, vídeos e o que mudar pra vender mais.</p>
+        <ul class="c">
+          <li>3 encontros ao vivo comigo</li>
+          <li>Seu perfil pode ser um dos escolhidos</li>
+          <li>Gravação de todos os encontros</li>
+        </ul>
+        <div class="price-big"><b>R$ 97</b><span>pagamento único, sem digitar o cartão de novo</span></div>
+        <button class="btn pink" type="button" data-go="4">Sim, quero</button>
+        <button class="no" type="button" data-go="3">Não, obrigada, quero só o curso</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. DOWNSELL -->
+  <section class="view" id="v3" aria-label="Oferta mais simples">
+    <p class="label">Se ela disser não, aparece uma opção mais simples</p>
+    <div class="screen">
+      <div class="body">
+        <span class="tarja">Tudo bem! Uma última coisa</span>
+        <h2>Só as gravações dos encontros</h2>
+        <p class="txt">Se agora não dá pra participar ao vivo, você recebe as gravações e aprende vendo os perfis das outras alunas.</p>
+        <ul class="c"><li>Gravação de todos os encontros</li></ul>
+        <div class="price-big"><b>R$ 37</b><span>pagamento único</span></div>
+        <button class="btn pink" type="button" data-go="4">Quero as gravações</button>
+        <button class="no" type="button" data-go="4">Não, obrigada</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. RESUMO -->
+  <section class="view" id="v4" aria-label="Resumo">
+    <div class="screen">
+      <div class="done">
+        <div class="heart">♥</div>
+        <h2>É isso que a aluna vê</h2>
+        <p class="txt">Do pagamento até a última oferta. Aqui embaixo, o que cada parte pede de você:</p>
+        <div class="resumo">
+          <div><b>O curso</b><em>R$ 67</em><span>Gravar as aulas, um módulo por semana, com dia e hora marcados</span></div>
+          <div><b>Roteiros prontos</b><em>R$ 19,90</em><span>Só revisar. O Dani rascunha a partir dos seus vídeos</span></div>
+          <div><b>Modelos de stories</b><em>R$ 14,90</em><span>Nada. O Dani monta com a sua cara</span></div>
+          <div><b>Encontros de perfil<span class="pend">a decidir</span></b><em>R$ 97</em><span>Seu tempo ao vivo, uma vez por mês. Só entra se fizer sentido pra sua agenda</span></div>
+          <div><b>Gravações dos encontros</b><em>R$ 37</em><span>Nada novo, aproveita os encontros</span></div>
+        </div>
+        <div class="again">
+          <button class="btn pink" type="button" data-go="1">Ver de novo</button>
+        </div>
+        <a class="no" href="curso.html">← voltar pra página do curso</a>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+(function(){
+  var total=67, el=document.getElementById('total');
+  var fmt=function(v){return 'R$ '+v.toFixed(2).replace('.',',')};
+  [].forEach.call(document.querySelectorAll('.bump'),function(b){
+    b.addEventListener('click',function(){
+      var on=b.getAttribute('aria-checked')!=='true';
+      b.setAttribute('aria-checked',on);
+      total+= (on?1:-1)*parseFloat(b.dataset.v);
+      el.textContent=fmt(total);
+    });
+  });
+  var dots=document.querySelectorAll('.steps-dots i');
+  function go(n){
+    [].forEach.call(document.querySelectorAll('.view'),function(v){v.classList.remove('on')});
+    document.getElementById('v'+n).classList.add('on');
+    [].forEach.call(dots,function(d,i){d.classList.toggle('on',i<n)});
+    window.scrollTo(0,0);
+  }
+  [].forEach.call(document.querySelectorAll('[data-go]'),function(b){
+    b.addEventListener('click',function(){go(+b.dataset.go)});
+  });
+})();
+</script>
+</body>
+</html>
