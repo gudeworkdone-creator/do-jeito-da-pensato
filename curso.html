@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Primeiro Passo · Do Jeito da Pensato</title>
+<style>
+:root{
+  --paper:#FFF6F7;   /* fundo base, rosado quase branco */
+  --blush:#F7DDE2;   /* rosa pó do mídia kit */
+  --rose:#E0457B;    /* pink dos CTAs e tarjas */
+  --rose-d:#B42D5C;
+  --plum:#3A1F2B;    /* tinta */
+  --cocoa:#86656C;   /* texto secundário */
+  --mint:#CFEDE0;    /* "liberado" */
+  --line:#EFD3D9;
+  --display:'Gloock',Georgia,serif;
+  --script:'Allura',cursive;
+  --body:'Figtree',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#EBDDE0;font-family:var(--body);color:var(--plum);line-height:1.55;-webkit-font-smoothing:antialiased}
+.page{max-width:480px;margin:0 auto;background:var(--paper);min-height:100vh;overflow:hidden}
+section{padding:48px 24px}
+.blush{background:var(--blush)}
+h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:-.01em}
+h1{font-size:2.35rem;line-height:1.05;text-wrap:balance}
+h2{font-size:1.9rem;line-height:1.1;margin-bottom:16px}
+h3{font-size:1.25rem;line-height:1.2}
+p{margin-bottom:12px}
+p,li,span,small,em,summary,.when,.from,.result,.thread-cap,.lead{text-wrap:pretty}
+h1,h2,h3,.kicker{text-wrap:balance}
+.script{font-family:var(--script);color:var(--rose);font-weight:400}
+.kicker{display:table;font-family:'Lora',Georgia,serif;font-weight:500;font-size:1rem;line-height:1.3;color:var(--plum);background:#FFF1BF;padding:5px 12px 6px;margin:0 0 16px -2px;transform:rotate(-1.4deg);box-shadow:0 2px 0 rgba(58,31,43,.06)}
+.kicker.center{margin-left:auto;margin-right:auto}
+.muted{color:var(--cocoa)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+
+/* aviso prévia + lacunas */
+.preview-bar{position:sticky;top:0;z-index:20;background:var(--plum);color:#fff;font-size:.74rem;text-align:center;padding:9px 12px}
+.preview-bar b{color:#F7A9C2}
+.gap{border:2px dashed var(--rose);border-radius:14px;padding:14px 16px;margin:14px 0;font-size:.82rem;color:var(--rose-d);background:repeating-linear-gradient(135deg,#fff 0 9px,#FFF0F3 9px 18px)}
+.gap b{display:block;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:3px}
+.gap.inline{display:inline;padding:1px 6px;margin:0;border-width:1.5px;border-radius:6px}
+
+/* botão */
+.btn{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;width:100%;min-height:64px;border:0;cursor:pointer;text-align:center;text-decoration:none;color:#fff;font-family:var(--body);font-weight:800;font-size:1.05rem;letter-spacing:.01em;padding:14px 68px 14px 28px;border-radius:999px;background:linear-gradient(135deg,#EC5C90 0%,#D83C73 48%,#B42D5C 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(120,20,60,.25),0 14px 28px -12px rgba(180,45,92,.75);transition:transform .18s ease,box-shadow .18s ease,filter .18s}
+.btn::after{content:"→";position:absolute;right:8px;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;background:#fff;color:var(--rose-d);font-size:1.3rem;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -4px rgba(58,31,43,.35);transition:transform .18s ease}
+.btn:hover{filter:brightness(1.05);transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(120,20,60,.25),0 18px 32px -12px rgba(180,45,92,.85)}
+.btn:hover::after{transform:translate(3px,-50%)}
+.btn:active{transform:translateY(1px)}
+.btn small{display:block;font-weight:500;font-size:.76rem;opacity:.95;margin-top:2px}
+
+/* ===== HERO: a assinatura = os comentários "louça" ===== */
+.hero{padding-top:30px;background:linear-gradient(180deg,var(--blush) 0%,var(--paper) 78%)}
+.mark{text-align:center;margin-bottom:26px}
+.mark .script{font-size:min(2.6rem,10vw);line-height:1.1;display:block;white-space:nowrap;color:#C2306A;-webkit-text-stroke:.6px #C2306A;paint-order:stroke fill;}
+.course-tag{display:block;font-family:var(--tarjaf,'Lora',Georgia,serif);font-style:italic;font-size:.95rem;color:var(--cocoa);margin-top:14px}
+.course{display:block;font-family:var(--display);font-weight:400;font-size:clamp(2.3rem,11vw,2.9rem);line-height:1.05;color:var(--plum);margin-top:4px;letter-spacing:-.01em}
+.course::after{content:"";display:block;width:150px;height:19px;margin:10px auto 0;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 20'><path d='M4 12 C 34 5 52 5 68 11' fill='none' stroke='%23E0457B' stroke-width='1.5' stroke-linecap='round'/><path d='M92 11 C 108 5 126 5 156 12' fill='none' stroke='%23E0457B' stroke-width='1.5' stroke-linecap='round'/><path d='M80 16 C 74 11 71 8.5 71 6.2 C 71 4.2 72.6 3 74.4 3 C 76 3 77.3 4 80 6.4 C 82.7 4 84 3 85.6 3 C 87.4 3 89 4.2 89 6.2 C 89 8.5 86 11 80 16 Z' fill='%23E0457B'/></svg>") center/contain no-repeat}
+.hero h1 em{font-style:normal;font-family:var(--script);color:var(--rose);font-size:1.3em;line-height:.95;display:inline-block;margin-top:4px}
+.thread{position:relative;margin:26px 0 4px;padding:18px 16px 14px;background:#fff;border-radius:22px;box-shadow:0 14px 40px -18px rgba(58,31,43,.35)}
+.thread .post{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.avatar{width:34px;height:34px;border-radius:50%;background:conic-gradient(var(--rose),#F9B35A,var(--rose));padding:2px;flex:0 0 auto}
+.avatar i{display:block;width:100%;height:100%;border-radius:50%;background:var(--blush) url(img/sthe.jpg) center/cover no-repeat;border:2px solid #fff}
+.post b{font-size:.85rem}
+.post span{display:block;font-size:.75rem;color:var(--cocoa)}
+.bubble{display:inline-flex;align-items:center;gap:8px;background:#F6F1F2;border-radius:16px;padding:7px 12px;font-size:.84rem;margin:3px 0;opacity:0;transform:translateY(8px);animation:pop .45s ease forwards}
+.bubble i{width:20px;height:20px;border-radius:50%;flex:0 0 auto}
+.bubble:nth-of-type(1){animation-delay:.3s}.bubble:nth-of-type(2){animation-delay:.6s;margin-left:18px}
+.bubble:nth-of-type(3){animation-delay:.9s}.bubble:nth-of-type(4){animation-delay:1.2s;margin-left:30px}
+.bubble:nth-of-type(5){animation-delay:1.5s;margin-left:10px}
+@keyframes pop{to{opacity:1;transform:none}}
+.views{position:absolute;right:-6px;top:-14px;background:var(--plum);color:#fff;border-radius:14px;padding:8px 12px;text-align:center;transform:rotate(4deg)}
+.views b{font-family:var(--display);font-size:1.5rem;font-weight:400;display:block;line-height:1}
+.views small{font-size:.62rem;letter-spacing:.08em;text-transform:uppercase}
+.doodle{display:block;margin:6px auto 0;width:120px}
+.thread-cap{text-align:center;font-size:.8rem;color:var(--cocoa);margin-top:6px}
+.hero .lead{margin-top:16px;font-size:1.08rem;color:var(--cocoa);max-width:30ch}
+.video{position:relative;aspect-ratio:9/13;border-radius:22px;background:linear-gradient(165deg,#4a2b38,#26141b);display:flex;align-items:center;justify-content:center;margin:24px 0 8px;overflow:hidden}
+.video .play{width:74px;height:74px;border-radius:50%;background:var(--rose);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.6rem;box-shadow:0 0 0 10px rgba(224,69,123,.25)}
+.video .tag{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.14);color:#fff;font-size:.72rem;padding:5px 10px;border-radius:999px}
+
+/* escada de preço (âncora) */
+.ladder{background:#fff;border-radius:20px;padding:18px;margin:20px 0 14px;border:1px solid var(--line)}
+.step{display:flex;justify-content:space-between;align-items:center;padding:10px 0}
+.step+.step{border-top:1px dashed var(--line)}
+.step{gap:12px}
+.step .when{font-size:.82rem;flex:1;min-width:0}
+.step .when b{display:block;font-size:.95rem}
+.step .val{font-family:var(--display);font-size:clamp(1.25rem,6vw,1.7rem);line-height:1;white-space:nowrap;flex:0 0 auto}
+.step.now .val{color:var(--rose)}
+.step.later{color:var(--cocoa)}
+.pill{display:inline-block;background:var(--mint);color:#1F6B4A;font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.trust{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;font-size:.74rem;color:var(--cocoa);margin-top:12px}
+
+/* listas para quem */
+.fit li{list-style:none;padding:12px 0 12px 34px;position:relative;border-bottom:1px solid var(--line)}
+.fit li::before{content:"";position:absolute;left:4px;top:17px;width:16px;height:14px;background:var(--rose);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21s-9-5.6-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.4-9 12-9 12z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21s-9-5.6-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.4-9 12-9 12z'/%3E%3C/svg%3E") center/contain no-repeat}
+.fit.no li::before{background:var(--cocoa);-webkit-mask:none;mask:none;content:"✕";color:var(--cocoa);background:none;font-weight:800;top:11px;left:6px;width:auto;height:auto}
+
+/* foto */
+.photo{width:240px;height:240px;margin:0 auto 22px;border-radius:50%;padding:6px;background:conic-gradient(from 200deg,#F9B35A,#E0457B,#C13584,#F9B35A);position:relative}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:center;border-radius:50%;border:5px solid var(--blush);display:block}
+.photo .hello{position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);white-space:nowrap;background:#fff;border-radius:999px;padding:7px 14px;font-size:.8rem;font-weight:700;box-shadow:0 6px 16px -8px rgba(58,31,43,.4)}
+/* ano novo */
+.newyear{background:var(--plum);color:#fff;border-radius:24px;padding:26px 22px;margin-top:26px;position:relative;overflow:hidden}
+.newyear h3{font-size:1.6rem;margin-bottom:10px}
+.newyear p{color:#EBD9DE;font-size:.95rem}
+.newyear .yr{position:absolute;right:-8px;top:-22px;font-family:var(--display);font-size:6rem;color:rgba(247,169,194,.16);line-height:1}
+.newyear .plan li{list-style:none;padding:8px 0 8px 26px;position:relative;font-size:.9rem;border-top:1px solid rgba(255,255,255,.12)}
+.newyear .plan li b{color:#F7A9C2}
+.newyear .plan li::before{content:"✓";position:absolute;left:2px;color:#F7A9C2;font-weight:800}
+/* bilhete dela */
+.note{background:#fff;border-radius:6px 22px 22px 22px;padding:22px;box-shadow:0 10px 30px -18px rgba(58,31,43,.4);position:relative}
+.note .sig{font-family:var(--script);color:var(--rose);font-size:2.2rem;text-align:right;line-height:1;margin-top:4px}
+
+/* verdade */
+.truth{border-left:3px solid var(--rose);padding:4px 0 4px 18px;margin:18px 0}
+.truth p{font-family:var(--display);font-size:1.3rem;line-height:1.25;margin:0}
+
+/* conteúdo */
+.mod{display:grid;grid-template-columns:88px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.mod .tag{font-size:.64rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:6px 8px;border-radius:10px;text-align:center;height:fit-content}
+.tag.now{background:var(--mint);color:#1F6B4A}
+.tag.soon{background:#fff;color:var(--rose-d);border:1px solid var(--line)}
+.mod h3{font-family:var(--body);font-weight:700;font-size:.98rem;margin-bottom:2px}
+.mod p{font-size:.85rem;color:var(--cocoa);margin:0}
+.mod.star{background:#fff;border-radius:14px;padding:14px;border:1px solid var(--rose);margin:6px -4px}
+
+/* cronograma */
+.tl{position:relative;margin:22px 0 0 6px;padding-left:24px;border-left:2px dashed var(--rose)}
+.tl div{position:relative;padding-bottom:20px}
+.tl div::before{content:"";position:absolute;left:-32px;top:3px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--rose)}
+.tl div.done::before{background:var(--rose)}
+.tl b{display:block}
+.tl span{display:block;font-size:.86rem;color:var(--cocoa);text-wrap:pretty}
+
+/* calculadora âncora */
+.calc{background:#fff;border-radius:22px;padding:22px;border:1px solid var(--line)}
+.calc label{display:block;font-size:.8rem;font-weight:700;margin:14px 0 6px}
+.calc .row{display:flex;align-items:center;gap:12px}
+.calc input[type=range]{flex:1;accent-color:var(--rose)}
+.calc output{font-family:var(--display);font-size:1.3rem;min-width:84px;text-align:right}
+.calc .result{margin-top:18px;background:var(--blush);border-radius:16px;padding:16px;text-align:center}
+.calc .result b{font-family:var(--display);font-size:2.8rem;font-weight:400;color:var(--rose);display:block;line-height:1}
+.calc .fine{font-size:.72rem;color:var(--cocoa);margin-top:10px}
+
+/* comparação */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.compare div{background:#fff;border-radius:16px;padding:14px;font-size:.84rem;border:1px solid var(--line)}
+.compare div b{display:block;font-family:var(--display);font-weight:400;font-size:1.35rem}
+.compare div.us{border-color:var(--rose);background:linear-gradient(135deg,#EC5C90,#B42D5C);color:#fff;box-shadow:0 14px 28px -14px rgba(180,45,92,.7)}
+
+/* oferta */
+.offer{background:#fff;border-radius:26px;padding:28px 22px;border:2px solid var(--rose);box-shadow:0 20px 50px -24px rgba(224,69,123,.55)}
+.stack li{list-style:none;display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+.stack li em{font-style:normal;color:var(--cocoa);font-size:.8rem;white-space:nowrap;text-align:right}
+.price-box{text-align:center;margin:22px 0 4px}
+.price-box .from{font-size:.85rem;color:var(--cocoa)}
+.price-box .from s{text-decoration-color:var(--rose)}
+.price-box .big{font-family:var(--display);font-size:3.6rem;line-height:1;margin:4px 0}
+.price-box .big sup{font-size:1.3rem;vertical-align:top;position:relative;top:10px}
+.price-box .inst{font-size:.85rem;color:var(--cocoa)}
+.day{display:inline-block;background:var(--blush);border-radius:999px;padding:5px 12px;font-size:.78rem;margin-top:10px}
+
+/* garantia */
+.guar{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center}
+.seal{width:96px;height:96px;border-radius:50%;border:2px solid var(--rose);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--rose);position:relative}
+.seal::after{content:"";position:absolute;inset:5px;border-radius:50%;border:1px dashed var(--rose)}
+.seal b{font-family:var(--display);font-size:2rem;font-weight:400;line-height:1}
+.seal small{font-size:.5rem;letter-spacing:.06em;text-transform:uppercase;text-align:center;font-weight:700;max-width:64px;line-height:1.25;margin-top:3px}
+
+/* faq */
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--rose);font-size:1.3rem;line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:10px;font-size:.92rem;color:var(--cocoa)}
+
+.ps{font-family:var(--display);font-size:1.2rem;line-height:1.35;margin-top:30px}
+footer{background:var(--plum);color:#dccbd0;font-size:.72rem;padding:28px 24px;text-align:center;line-height:1.6}
+
+/* barra fixa */
+.sticky-cta{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;background:rgba(255,246,247,.96);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:12px;z-index:15}
+.sticky-cta div{font-size:.75rem;line-height:1.2}
+.sticky-cta div b{font-family:var(--display);font-weight:400;font-size:1.3rem;display:block}
+.sticky-cta .btn{min-height:52px;padding:10px 56px 10px 20px;font-size:.95rem;flex:1}
+.sticky-cta .btn::after{width:38px;height:38px;right:7px;font-size:1.05rem}
+
+@media (prefers-reduced-motion:reduce){.btn,.btn::after{transition:none}.bubble{animation:none;opacity:1;transform:none}.btn{transition:none}html{scroll-behavior:auto}}
+.stack em,.price-box .big,.sticky-cta b,s{white-space:nowrap}
+.week{background:#fff;border:1px solid var(--rose);border-radius:18px;padding:18px 18px 10px;margin:14px 0 6px}
+.week-title{font-family:var(--display);font-size:1.2rem;margin-bottom:8px}
+.week ol{list-style:none}
+.week li{display:flex;gap:12px;align-items:baseline;padding:8px 0;border-top:1px dashed var(--line);font-size:.92rem}
+.week li b{flex:0 0 52px;font-size:.78rem;color:var(--rose-d)}
+.voltar{display:block;text-align:center;font-size:.85rem;color:#86656C;padding:calc(12px + env(safe-area-inset-top)) 0 6px;text-decoration:none;background:#3A1F2B;color:#F7A9C2}
+.sticky-cta{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+</style>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F7DDE2">
+<meta name="format-detection" content="telephone=no">
+<link rel="preload" href="fonts/allura-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/gloock-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Gloock';font-style:normal;font-weight:400;font-display:block;src:url(fonts/gloock-400.woff2) format('woff2')}
+@font-face{font-family:'Allura';font-style:normal;font-weight:400;font-display:block;src:url(fonts/allura-400.woff2) format('woff2')}
+@font-face{font-family:'Lora';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/lora-500.woff2) format('woff2')}
+@font-face{font-family:'Lora';font-style:italic;font-weight:500;font-display:swap;src:url(fonts/lora-500-italic.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/figtree-var.woff2) format('woff2')}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}a,button{-webkit-tap-highlight-color:transparent}</style>
+</head>
+<body>
+<div class="page"><a class="voltar" href="index.html#parte6">← voltar pra apresentação</a>
+
+<div class="preview-bar">PRÉVIA · <b>caixas tracejadas = material que vem da Sthe</b><br>os botões de compra ainda não levam ao pagamento</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="mark">
+    <span class="script">Do Jeito da Pensato</span>
+    <span class="course-tag">o curso</span>
+    <strong class="course">Primeiro Passo</strong>
+  </div>
+
+  <p class="kicker">Seu plano pra 2027 💖</p>
+  <h1>Eu vou te ensinar a ganhar com a Shopee <em>do&nbsp;jeito que&nbsp;eu&nbsp;faço</em></h1>
+  <p class="lead">Do zero e na prática, pra você aprender de verdade e seguir com as próprias pernas</p>
+
+  <div class="thread" aria-label="Comentários do vídeo da lava-louça">
+    <div class="views"><b>481 mil</b><small>visualizações</small></div>
+    <div class="post"><span class="avatar"><i></i></span><div><b>pensatoo</b><span>Comenta "louça" que te mando o link 🔗🫧</span></div></div>
+    <span class="bubble"><i style="background:#F2C3CF"></i>louça</span><br>
+    <span class="bubble"><i style="background:#CFE3F2"></i>louça 💖</span><br>
+    <span class="bubble"><i style="background:#F6DFB8"></i>louça</span><br>
+    <span class="bubble"><i style="background:#D9CFF2"></i>Louça ❤️</span><br>
+    <span class="bubble"><i style="background:#CFEDE0"></i>uma das melhores compras que já fiz 😍</span>
+  </div>
+  <p class="thread-cap">Foi só pedir pra comentarem uma palavra. No curso eu te mostro tudo o que tem por trás disso.</p>
+
+
+  <div class="video" role="img" aria-label="Espaço para o vídeo de vendas">
+    <span class="tag">▶ 4 min · a Sthe te explica</span>
+    <div class="play">▶</div>
+  </div>
+  <div class="gap"><b>Lacuna · vídeo</b>VSL gravada por ela (roteiro pronto)</div>
+
+  <!-- ÂNCORA 1: escada de preço real -->
+  <div class="ladder" aria-label="Preços">
+    <div class="step now"><div class="when"><b>Hoje <span class="pill">turma fundadora</span></b>enquanto eu gravo as aulas</div><div class="val">R$ 67</div></div>
+    <div class="step later"><div class="when"><b>Quando todas as aulas estiverem prontas</b>o preço sobe</div><div class="val"><s>R$ 147</s></div></div>
+    <p style="font-size:.82rem;margin:10px 0 0;text-align:center">Entrando agora, você paga R$ 67 uma vez só</p>
+  </div>
+  <a class="btn" href="#oferta">Quero entrar agora<small>acesso na hora aos primeiros módulos</small></a>
+  <div class="trust"><span>🔒 Pagamento seguro Kiwify</span><span>💳 Até 5x no cartão</span><span>🛡️ Garantia maior</span></div>
+</section>
+
+<!-- ============ PARA QUEM ============ -->
+<section>
+  <p class="kicker">Sendo bem sincera com você</p>
+  <h2>É pra você se…</h2>
+  <ul class="fit">
+    <li>Você já compra na Shopee e já pensou: <i>"eu podia ganhar com isso"</i></li>
+    <li>Quer ganhar dinheiro mostrando o que você usa de verdade</li>
+    <li>Não sabe por onde começar e tem medo do que os outros vão pensar</li>
+    <li>Tem vergonha de vender e não quer virar "vendedora chata"</li>
+    <li>Está começando do zero, com poucos seguidores</li>
+  </ul>
+  <h2 style="margin-top:34px">Não é pra você se…</h2>
+  <ul class="fit no">
+    <li>Você acha que é só seguir um passo a passo e ficar rica rapidinho. Isso não existe, e eu não vou te prometer</li>
+    <li>Você desiste no primeiro mês fraco</li>
+    <li>Você quer indicar qualquer coisa só pela comissão</li>
+    <li>Você tem menos de 18 anos (regra da Shopee)</li>
+  </ul>
+</section>
+
+<!-- ============ QUEM É ELA ============ -->
+<section class="blush">
+  <div class="photo"><img src="img/sthe.jpg" alt="Sthe sorrindo num sofá rosa"><span class="hello">Oi, meu bem 💖</span></div>
+  <div class="note">
+    <p>Eu sou a Sthe. Desde que entrei na internet eu indico o que uso de verdade, e com a Shopee isso virou o meu trabalho.</p>
+    <p>Todo dia alguém me pergunta <i>"Sthe, como você faz?"</i> ou <i>"por onde eu começo?"</i>. Eu demorei pra fazer esse curso porque queria fazer do jeito certo, sem prometer nada que eu não possa cumprir.</p>
+    <p>Sou formada em psicologia, então a gente começa pela parte que mais trava: a cabeça. Depois vem o resto, com calma e na prática.</p>
+    <div class="sig">Sthe</div>
+  </div>
+  <div class="gap"><b>Lacuna · prova</b>Print do Reel da louça + 3 a 5 prints de directs perguntando "como você faz"</div>
+</section>
+
+<!-- ============ O JEITO ============ -->
+<section>
+  <p class="kicker">O que eu aprendi indicando achadinho</p>
+  <h2>O que mais vende é o que não parece propaganda</h2>
+  <p>Outro dia eu tava tomando água e comentei que a garrafa deixa a água gelada desde o dia anterior. Na hora começou a chegar gente pedindo o link.</p>
+  <p>A pessoa compra porque <b>confia em quem indicou</b>, então eu mostro o que uso aqui em casa e falo a verdade, inclusive quando não é perfeito.</p>
+  <div class="truth"><p>No vídeo da louça teve gente apontando os defeitos dela nos comentários, e tudo bem, porque eu tinha mostrado a verdade desde o começo.</p></div>
+  <p>É assim que a pessoa volta e compra de novo, e é isso que eu quero te ensinar.</p>
+</section>
+
+<!-- ============ CONTEÚDO ============ -->
+<section class="blush">
+  <p class="kicker">O que tem dentro do curso</p>
+  <h2>Do primeiro link ao perfil que vende todo dia</h2>
+  <div class="mod"><span class="tag now">Na compra</span><div><h3>A cabeça primeiro</h3><p>O medo de começar e o medo do que os outros vão pensar</p></div></div>
+  <div class="mod"><span class="tag now">Na compra</span><div><h3>Primeiros passos</h3><p>Cadastro, Shopee Pay, conta bancária e seu link de afiliada</p></div></div>
+  <div class="mod"><span class="tag now">Na compra</span><div><h3>Sua primeira semana</h3><p>Do cadastro ao seu primeiro vídeo postado com link</p></div></div>
+  <div class="mod"><span class="tag soon">Semana 1</span><div><h3>O produto certo</h3><p>Como escolher o que você indicaria pra sua mãe, e a comissão extra</p></div></div>
+  <div class="mod"><span class="tag soon">Semana 1</span><div><h3>Shopee Vídeo</h3><p>As regras, como a venda fica marcada pra você e vídeos que deixam a pessoa curiosa</p></div></div>
+  <div class="mod"><span class="tag soon">Semana 2</span><div><h3>Onde divulgar</h3><p>Feed, stories, o "comenta que te mando o link" e quanto link postar sem cansar quem te segue</p></div></div>
+  <div class="mod star"><span class="tag soon">Semana 3</span><div><h3>Vídeos + o vídeo da louça explicado</h3><p>Mostrar o que você usa no dia a dia, gravar em casa, editar e o passo a passo do vídeo de 481 mil</p></div></div>
+  <div class="mod"><span class="tag soon">Semana 4</span><div><h3>Um perfil que vende todos os dias</h3><p>Bio, como fazer as pessoas confiarem em você, os erros que atrapalham a venda e o meu jeito de vender</p></div></div>
+  <div class="mod"><span class="tag soon">Semana 4</span><div><h3>E agora?</h3><p>Como manter o ritmo depois que o curso acabar</p></div></div>
+</section>
+
+<!-- ============ TURMA FUNDADORA ============ -->
+<section>
+  <p class="kicker">Uma coisa que eu preciso te contar</p>
+  <h2>Por que "turma&nbsp;fundadora"?</h2>
+  <p>Porque eu estou <b>gravando esse curso agora</b>, junto com vocês, e prefiro te contar isso do que fingir que já está tudo pronto.</p>
+  <div class="tl">
+    <div class="done"><b>Hoje, na compra</b><span>Primeiros módulos e a sua primeira semana</span></div>
+    <div><b>Toda semana</b><span>Módulo novo liberado, com aviso no grupo</span></div>
+    <div><b>Encontros ao vivo comigo</b><span>Suas dúvidas viram aula gravada</span></div>
+    <div><b>Quando a última aula sair</b><span>O preço sobe pra R$ 147. Quem já entrou não paga nada a mais</span></div>
+  </div>
+  <div class="gap"><b>Lacuna · datas</b>Datas reais de cada módulo, conforme o ritmo de gravação dela</div>
+  <div class="newyear">
+    <span class="yr" aria-hidden="true">2027</span>
+    <h3>Tá fazendo a lista de metas pro ano que vem?</h3>
+    <p>Se "ter uma renda extra" está nela, entrando agora você chega em janeiro com tudo isso já feito.</p>
+    <ul class="plan">
+      <li><b>Conta de afiliada</b> e link funcionando</li>
+      <li><b>Bio e perfil</b> arrumados pra vender</li>
+      <li><b>Primeiros vídeos</b> postados na sua primeira semana</li>
+      <li><b>Aula nova</b> chegando toda semana no começo do ano</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ ÂNCORA 2: CALCULADORA ============ -->
+<section class="blush">
+  <p class="kicker">Faz a conta comigo</p>
+  <h2>Quantas vendas pagam o curso?</h2>
+  <p class="muted">Mexe nos valores pensando num achadinho que você indicaria.</p>
+  <div class="calc">
+    <label for="preco">Preço do produto</label>
+    <div class="row"><input id="preco" type="range" min="20" max="300" step="5" value="90"><output id="o-preco">R$ 90</output></div>
+    <label for="com">Comissão da Shopee</label>
+    <div class="row"><input id="com" type="range" min="3" max="20" step="1" value="8"><output id="o-com">8%</output></div>
+    <div class="result"><b id="vendas">10</b>vendas desse achadinho pagam o curso</div>
+    <p class="fine">É só um exemplo. Cada produto paga uma comissão diferente e ninguém pode garantir vendas. A calculadora completa vem de presente no curso.</p>
+  </div>
+</section>
+
+<!-- ============ ÂNCORA 3: COMPARAÇÃO ============ -->
+<section>
+  <p class="kicker">Pensa comigo</p>
+  <h2>R$ 67 vai embora rapidinho com…</h2>
+  <div class="compare" style="grid-template-columns:1fr">
+    <div><b>1 pizza grande com refri</b>que some numa noite só</div>
+    <div><b>Lanche no delivery</b>que acaba antes do domingo</div>
+    <div><b>Refri e docinho da semana</b>que ainda pesam na balança</div>
+    <div class="us"><b>Ou no seu curso</b>que fica com você por 1 ano, custa menos de R$ 0,19 por dia e pode virar comissão</div>
+  </div>
+</section>
+
+<!-- ============ OFERTA ============ -->
+<section class="blush" id="oferta">
+  <div class="offer">
+    <p class="kicker center">Turma fundadora 💖</p>
+    <h2 style="text-align:center">Tudo o que você recebe</h2>
+    <ul class="stack">
+      <li><span>Curso completo, 8 módulos, acesso por 1 ano</span><em>depois <s>R$ 147</s></em></li>
+      <li><span>Passo a passo da sua primeira semana</span><em>incluso</em></li>
+      <li><span>Encontros ao vivo durante a gravação</span><em>só fundadoras</em></li>
+      <li><span>Gravações das análises de perfil</span><em>vendido à parte por R$ 37</em></li>
+      <li><span>Grupo de alunas</span><em>incluso</em></li>
+      <li><span>Calculadora de comissão</span><em>de presente</em></li>
+    </ul>
+    <div class="price-box">
+      <div class="from">Quando todas as aulas estiverem prontas, o curso vai custar <s style="white-space:nowrap">R$ 147</s></div>
+      <div class="from" style="margin-top:12px;color:var(--plum);font-weight:700">Hoje, pra turma fundadora:</div>
+      <div class="big"><sup>R$</sup>67</div>
+      <div class="inst">à vista no Pix ou em até 5x no cartão</div>
+      <span class="day">menos de R$ 0,19 por dia</span>
+    </div>
+    <a class="btn" href="#">Quero entrar agora</a>
+  </div>
+</section>
+
+<!-- ============ GARANTIA ============ -->
+<section>
+  <div class="guar">
+    <div class="seal"><b>7+</b><small>dias depois da última aula</small></div>
+    <div>
+      <h3 style="margin-bottom:8px">Sua garantia só começa a contar quando tudo estiver liberado</h3>
+      <p class="muted" style="margin:0;font-size:.92rem">Como o curso está sendo gravado, você tem até 7 dias depois da última aula pra pedir seu dinheiro de volta. 100%, sem pergunta.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROVA SOCIAL ============ -->
+<section class="blush">
+  <p class="kicker">O que vocês falam</p>
+  <h2>O que dizem das minhas indicações</h2>
+  <div class="gap"><b>Lacuna · prova social</b>Agora: prints de comentários reais de seguidoras sobre achadinhos. Depois da turma fundadora: depoimentos das alunas, com autorização.</div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section>
+  <h2>Dúvidas</h2>
+  <details><summary>É fácil?</summary><p>Eu não vou te dizer que é fácil. É simples, mas pede constância. Tem mês bom e mês fraco, e quem continua é quem colhe.</p></details>
+  <details><summary>Vou ganhar igual a você?</summary><p>Eu não posso te prometer isso, porque cada pessoa tem o seu ritmo e o seu público. O que eu prometo é te mostrar tudo o que eu faço, do zero.</p></details>
+  <details><summary>Tenho vergonha do que vão pensar</summary><p>Todo mundo que começa sente isso, eu também senti. Por isso a primeira parte do curso é sobre a cabeça, antes de qualquer link.</p></details>
+  <details><summary>Preciso ter muitos seguidores?</summary><p>Não. Eu te mostro como começar do zero. Com poucos seguidores o ritmo é outro, e eu falo disso com sinceridade no curso.</p></details>
+  <details><summary>Quanto eu vou ganhar?</summary><p>Eu não sei, e desconfie de quem diz que sabe. Depende do produto, da comissão e de você postar sempre. A calculadora te ajuda a entender quanto cada produto pode render.</p></details>
+  <details><summary>Preciso aparecer?</summary><p>Ajuda muito, porque é a sua indicação que gera confiança. Mas eu também te mostro jeitos de postar só mostrando o produto, sem aparecer o rosto.</p></details>
+  <details><summary>Não tenho computador, consigo fazer só pelo celular?</summary><p>Consegue sim. Dá pra fazer tudo pelo celular: o cadastro, os vídeos, a edição e o seu link.</p></details>
+  <details><summary>Preciso pagar anúncio?</summary><p>Não. Tudo no curso é pra divulgar de graça, no seu perfil, nos stories, nos vídeos e no grupo.</p></details>
+  <details><summary>Quando as aulas ficam prontas?</summary><p>Os primeiros módulos são liberados na hora. Depois sai um módulo novo por semana, nas datas que estão aqui na página.</p></details>
+  <details><summary>E se eu não gostar?</summary><p>Você tem até 7 dias depois da última aula liberada pra pedir seu dinheiro de volta. Devolvo 100%.</p></details>
+  <div style="margin-top:26px"><a class="btn" href="#oferta">Quero entrar agora</a></div>
+  <p class="ps">PS: se você sempre quis entender como eu faço, esse é o menor preço que o curso vai ter, e dá pra começar o ano já com tudo no ar. Te espero lá dentro, meu bem 💖</p>
+  <p class="script" style="font-size:2.4rem;text-align:right;line-height:1">Sthe</p>
+</section>
+
+<footer>
+  Do Jeito da Pensato · Primeiro Passo<br>Este curso não garante ganhos. O resultado depende de cada pessoa, dos produtos escolhidos e das regras da Shopee.<br>
+  Este curso não tem ligação com a Shopee.
+  <div style="height:70px"></div>
+</footer>
+
+<div class="sticky-cta">
+  <div>Turma fundadora<b>R$ 67</b></div>
+  <a class="btn" href="#oferta">Quero entrar</a>
+</div>
+
+</div>
+<script>
+  const p=document.getElementById('preco'),c=document.getElementById('com');
+  const fmt=v=>'R$ '+v.toLocaleString('pt-BR');
+  function calc(){
+    const preco=+p.value, com=+c.value;
+    document.getElementById('o-preco').textContent=fmt(preco);
+    document.getElementById('o-com').textContent=com+'%';
+    document.getElementById('vendas').textContent=Math.ceil(67/(preco*com/100));
+  }
+  p.addEventListener('input',calc);c.addEventListener('input',calc);calc();
+</script>
+</body>
+</html>

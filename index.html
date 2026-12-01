@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Do Jeito da Pensato</title>
+<style>
+:root{
+  --paper:#FFF6F7;--blush:#F7DDE2;--rose:#E0457B;--rose-d:#B42D5C;--plum:#3A1F2B;--cocoa:#86656C;--line:#EFD3D9;--tarja:#FFF1BF;
+  --display:'Gloock',Georgia,serif;--script:'Allura',cursive;--body:'Figtree',system-ui,sans-serif;--tarjaf:'Lora',Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#EBDDE0;font-family:var(--body);color:var(--plum);line-height:1.6;-webkit-font-smoothing:antialiased}
+.page{max-width:480px;margin:0 auto;background:var(--paper);overflow:hidden}
+section{padding:56px 26px}
+p{margin-bottom:14px;text-wrap:pretty}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance}
+h2{font-size:1.9rem;line-height:1.12;margin-bottom:18px}
+.tarja{display:table;font-family:var(--tarjaf);font-weight:500;font-size:1rem;line-height:1.3;background:var(--tarja);padding:5px 12px 6px;margin:0 0 18px -2px;transform:rotate(-1.4deg)}
+.tarja.c{margin-left:auto;margin-right:auto}
+.script{font-family:var(--script);color:var(--rose);font-weight:400}
+.muted{color:var(--cocoa)}
+
+/* ===== capa ===== */
+.cover{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:radial-gradient(120% 70% at 50% 30%,#fff 0%,var(--blush) 70%);position:relative;padding-top:40px;padding-bottom:70px}
+.forsthe{font-family:var(--tarjaf);font-style:italic;color:var(--cocoa);font-size:1.02rem;margin-bottom:26px;opacity:0;animation:up .8s .2s ease forwards}
+.ring{width:150px;height:150px;border-radius:50%;padding:5px;background:conic-gradient(from 200deg,#F9B35A,#E0457B,#C13584,#F9B35A);margin-bottom:30px;opacity:0;animation:up .8s .5s ease forwards}
+.ring img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:4px solid var(--blush);display:block}
+.brand-small{font-family:var(--tarjaf);font-style:italic;font-size:1rem;color:var(--cocoa);opacity:0;animation:up .8s .9s ease forwards}
+.brand{font-family:var(--script);color:#C2306A;-webkit-text-stroke:.6px #C2306A;paint-order:stroke fill;font-size:min(3.6rem,12.4vw);white-space:nowrap;line-height:1.1;margin:6px 0 10px;opacity:0;animation:up 1s 1.1s ease forwards}
+.brand-sub{font-family:var(--display);font-size:1.25rem;opacity:0;animation:up .8s 1.6s ease forwards}
+.scroll{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:.78rem;color:var(--cocoa);opacity:0;animation:up .8s 2.2s ease forwards}
+.scroll::after{content:"↓";display:block;font-size:1.1rem;color:var(--rose);animation:bob 1.6s 3s ease-in-out infinite}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.scroll{animation-name:upc}
+@keyframes upc{from{opacity:0}to{opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+
+/* ===== porque ===== */
+.quote{background:#fff;border-radius:6px 22px 22px 22px;padding:20px 22px;margin:16px 0;box-shadow:0 10px 28px -18px rgba(58,31,43,.45);font-family:var(--tarjaf);font-style:italic;font-size:1.05rem;line-height:1.45}
+.quote small{display:block;font-family:var(--body);font-style:normal;font-size:.74rem;color:var(--cocoa);margin-top:8px}
+
+/* ===== escada (assinatura) ===== */
+.stairs-sec{background:var(--blush)}
+.stairs{position:relative;margin-top:28px;display:flex;flex-direction:column-reverse;gap:12px}
+.step{position:relative;border-radius:18px;padding:16px 18px;border:2px dashed #E3B3C0;background:rgba(255,255,255,.45);color:var(--cocoa)}
+.step b{display:block;font-family:var(--display);font-weight:400;font-size:1.25rem;color:var(--plum);opacity:.55}
+.step span{font-size:.84rem;text-wrap:pretty;display:block}
+.step:nth-child(1){margin-right:0}
+.step:nth-child(2){margin-left:22px}
+.step:nth-child(3){margin-left:44px}
+.step:nth-child(4){margin-left:66px}
+.step.now{border:0;background:linear-gradient(135deg,#EC5C90,#B42D5C);color:#fff;box-shadow:0 18px 34px -16px rgba(180,45,92,.8)}
+.step.now b{color:#fff;opacity:1;font-size:1.55rem}
+.step.now .pill{display:inline-block;background:#fff;color:var(--rose-d);font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px;margin-bottom:8px}
+.step.now span{opacity:.95}
+.later{font-family:var(--tarjaf);font-style:italic;font-size:.82rem;color:var(--rose-d);display:block;margin-bottom:2px}
+.stairs-note{font-size:.8rem;color:var(--cocoa);margin-top:16px;text-align:center}
+
+/* ===== primeiro passo ===== */
+.pp{text-align:center}
+.pp-mark{margin:8px 0 22px}
+.pp-mark .script{font-size:min(2.6rem,10vw);line-height:1.1;display:block;white-space:nowrap;color:#C2306A;-webkit-text-stroke:.6px #C2306A;paint-order:stroke fill;}
+.course-tag{display:block;font-family:var(--tarjaf,'Lora',Georgia,serif);font-style:italic;font-size:.95rem;color:var(--cocoa);margin-top:14px}
+.course{display:block;font-family:var(--display);font-weight:400;font-size:clamp(2.3rem,11vw,2.9rem);line-height:1.05;color:var(--plum);margin-top:4px;letter-spacing:-.01em}
+.course::after{content:"";display:block;width:150px;height:19px;margin:10px auto 0;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 20'><path d='M4 12 C 34 5 52 5 68 11' fill='none' stroke='%23E0457B' stroke-width='1.5' stroke-linecap='round'/><path d='M92 11 C 108 5 126 5 156 12' fill='none' stroke='%23E0457B' stroke-width='1.5' stroke-linecap='round'/><path d='M80 16 C 74 11 71 8.5 71 6.2 C 71 4.2 72.6 3 74.4 3 C 76 3 77.3 4 80 6.4 C 82.7 4 84 3 85.6 3 C 87.4 3 89 4.2 89 6.2 C 89 8.5 86 11 80 16 Z' fill='%23E0457B'/></svg>") center/contain no-repeat}
+.pp-mark .dot{display:block;font-family:var(--tarjaf);font-style:italic;font-size:1rem;color:var(--cocoa);margin-top:2px}
+.pp-mark .name{font-family:var(--display);font-size:2.3rem;line-height:1.05;margin-top:4px}
+.pp-promise{font-family:var(--display);font-size:1.35rem;line-height:1.25;margin:18px auto 8px;max-width:24ch}
+.pp-promise em{font-style:normal;font-family:var(--script);color:var(--rose);font-size:1.3em;display:inline-block}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px}
+.chips span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:.84rem}
+
+/* ===== pilares ===== */
+.pillars{display:grid;gap:12px;margin-top:8px}
+.pillar{background:#fff;border-radius:18px;padding:18px 20px;border:1px solid var(--line)}
+.pillar h3{font-size:1.35rem;margin-bottom:4px}
+.pillar h3 i{font-style:normal;color:var(--rose)}
+.pillar p{font-size:.92rem;color:var(--cocoa);margin:0}
+
+/* ===== objetivo ===== */
+.goal{background:var(--plum);color:#fff;text-align:center}
+.goal .tarja{color:var(--plum)}
+.goal blockquote{font-family:var(--display);font-size:1.6rem;line-height:1.25;margin:10px 0 16px}
+.goal blockquote::before{content:"“";display:block;font-family:var(--script);color:#F7A9C2;font-size:4rem;line-height:.6;margin-bottom:6px}
+.goal p{color:#EBD9DE}
+
+/* ===== carta ===== */
+.letter{background:linear-gradient(180deg,var(--paper),var(--blush))}
+.paper{background:#fff;border-radius:6px;padding:28px 24px 22px;box-shadow:0 18px 40px -22px rgba(58,31,43,.5);position:relative}
+.paper::before{content:"";position:absolute;top:-10px;left:50%;transform:translateX(-50%) rotate(-2deg);width:90px;height:22px;background:rgba(255,241,191,.9)}
+.paper p{font-size:1rem}
+.sign{font-family:var(--script);color:var(--rose);font-size:2.4rem;text-align:right;line-height:1;margin-top:8px}
+.next{text-align:center;font-size:.84rem;color:var(--cocoa);margin-top:22px}
+footer{text-align:center;padding:26px;font-family:var(--script);color:var(--rose);font-size:1.6rem}
+
+/* revelar ao rolar */
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+/* botão e página do curso */
+.cta-wrap{text-align:center;margin-top:26px}
+.scroll-cue{text-decoration:none;color:inherit;display:inline-flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border:1.5px dashed var(--rose);border-radius:20px;padding:14px 22px}
+.scroll-cue b{font-family:var(--display);font-weight:400;font-size:1.3rem}
+.scroll-cue span{font-size:.85rem;color:var(--cocoa)}
+.scroll-cue i{font-style:normal;color:var(--rose);font-size:1.4rem;animation:bob 1.6s ease-in-out infinite}
+.cta-lead{font-family:var(--tarjaf);font-style:italic;color:var(--cocoa);margin-bottom:12px}
+.btn{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;width:100%;min-height:64px;text-decoration:none;color:#fff;font-weight:800;font-size:1.05rem;padding:14px 68px 14px 28px;border-radius:999px;background:linear-gradient(135deg,#EC5C90 0%,#D83C73 48%,#B42D5C 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(120,20,60,.25),0 14px 28px -12px rgba(180,45,92,.75)}
+.btn::after{content:"→";position:absolute;right:8px;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;background:#fff;color:var(--rose-d);font-size:1.3rem;display:flex;align-items:center;justify-content:center}
+.btn small{font-weight:500;font-size:.78rem;opacity:.95;margin-top:2px}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.forsthe,.ring,.brand-small,.brand,.brand-sub,.scroll{opacity:1!important;transform:none!important}}
+
+/* ===== modo etapas (só com script; sem script a página rola normal) ===== */
+.steps #marca>section{display:none;min-height:100vh;min-height:100svh;flex-direction:column;justify-content:center;padding-top:calc(64px + env(safe-area-inset-top));padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+.steps #marca>section.on{display:flex;animation:entra .75s cubic-bezier(.2,.7,.2,1) both}
+.steps #marca>section.sai{display:flex;animation:sai .38s ease both}
+.steps #marca>footer{display:none}
+.steps #marca .cover .scroll{display:none}
+@keyframes entra{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes sai{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-18px)}}
+.steps #marca .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.steps #marca .rv.in{opacity:1;transform:none}
+.nav-next{margin-top:30px;text-align:center}
+.nav-next button{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:1rem;color:#fff;padding:15px 30px;border-radius:999px;background:linear-gradient(135deg,#EC5C90,#B42D5C);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 12px 24px -12px rgba(180,45,92,.8)}
+.nav-next button:active{transform:translateY(1px)}
+.nav-next button:focus-visible,.back-step:focus-visible{outline:3px solid #3A1F2B;outline-offset:3px}
+.goal .nav-next button{background:#fff;color:#B42D5C;box-shadow:0 12px 24px -12px rgba(0,0,0,.6)}
+.progress{position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(420px,calc(100% - 96px));display:flex;gap:5px;z-index:30;transition:opacity .4s}
+.progress i{flex:1;height:3px;border-radius:3px;background:rgba(58,31,43,.14);overflow:hidden}
+.progress i b{display:block;height:100%;width:0;background:#E0457B;transition:width .6s ease}
+.progress i.done b{width:100%}
+.back-step{position:fixed;top:calc(4px + env(safe-area-inset-top));left:max(8px,calc(50% - 232px));z-index:31;appearance:none;border:0;background:none;font:inherit;font-size:1.3rem;color:#86656C;padding:6px 10px;cursor:pointer;transition:opacity .4s}
+.steps.dark .progress i{background:rgba(255,255,255,.22)}
+.steps.dark .progress i b{background:#F7A9C2}
+.steps.dark .back-step{color:#F7A9C2}
+.steps.no-chrome .progress,.steps.no-chrome .back-step{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.steps #marca>section.on,.steps #marca>section.sai{animation:none}.steps #marca .rv{transition:none}}
+</style>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F7DDE2">
+<meta name="format-detection" content="telephone=no">
+<link rel="preload" href="fonts/allura-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/gloock-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Gloock';font-style:normal;font-weight:400;font-display:block;src:url(fonts/gloock-400.woff2) format('woff2')}
+@font-face{font-family:'Allura';font-style:normal;font-weight:400;font-display:block;src:url(fonts/allura-400.woff2) format('woff2')}
+@font-face{font-family:'Lora';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/lora-500.woff2) format('woff2')}
+@font-face{font-family:'Lora';font-style:italic;font-weight:500;font-display:swap;src:url(fonts/lora-500-italic.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/figtree-var.woff2) format('woff2')}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}a,button{-webkit-tap-highlight-color:transparent}</style>
+</head>
+<body>
+<div class="page" id="marca">
+
+<!-- CAPA -->
+<section class="cover">
+  <p class="forsthe">Sthe, isso aqui é pra você 💖</p>
+  <div class="ring"><img src="img/sthe.jpg" alt="Sthe sorrindo"></div>
+  <span class="brand-small">apresento a sua marca</span>
+  <h1 class="brand">Do Jeito da Pensato</h1>
+  <p class="brand-sub">o seu jeito, ensinado</p>
+  <span class="scroll">rola pra baixo</span>
+</section>
+
+<!-- POR QUE ESSE NOME -->
+<section>
+  <p class="tarja rv">Por que esse nome</p>
+  <h2 class="rv">Tudo o que você faz tem o seu jeito</h2>
+  <p class="rv">Quando eu ouvi os seus áudios, percebi uma coisa: o que as pessoas querem aprender com você não é só a Shopee. É o <b>seu jeito</b> de fazer as coisas.</p>
+  <div class="quote rv">"Como se fosse indicando algo pra uma amiga, sem pensar no lucro, porque você gosta mesmo, porque você usa."<small>você, nos áudios</small></div>
+  <div class="quote rv">"Tudo que eu aprendi foi na prática. Eu sempre fui curiosa, e a prática vai levando à perfeição."<small>você, nos áudios</small></div>
+  <div class="quote rv">"A gente pode ter uma autoridade, mas que fale de uma forma que seja acolhedora."<small>você, nos áudios</small></div>
+  <p class="rv">Por isso o nome não fala de produto nem de dinheiro. Ele fala de você.</p>
+</section>
+
+<!-- ESCADA -->
+<section class="stairs-sec">
+  <p class="tarja rv">Uma marca que cresce com você</p>
+  <h2 class="rv">Cada curso é um degrau</h2>
+  <p class="rv">"Do Jeito da Pensato" é a casa. Dentro dela cabem quantos cursos você quiser, no seu tempo, um de cada vez.</p>
+  <div class="stairs rv">
+    <div class="step now"><span class="pill">agora</span><b>Primeiro Passo</b><span>o primeiro curso: ganhar com a Shopee do zero, do seu jeito</span></div>
+    <div class="step"><span class="later">um dia, quem sabe</span><b>Edição</b><span>porque todo mundo pergunta como você edita tão bem</span></div>
+    <div class="step"><span class="later">um dia, quem sabe</span><b>Parcerias</b><span>o que você já faz com tantas marcas</span></div>
+    <div class="step"><span class="later">um dia, quem sabe</span><b>Mentoria</b><span>pra quem já te pede orientação</span></div>
+  </div>
+  <p class="stairs-note rv">Os próximos degraus são só possibilidades. Hoje o foco é um só: o primeiro.</p>
+</section>
+
+<!-- PRIMEIRO PASSO -->
+<section class="pp">
+  <p class="tarja c rv">O primeiro curso da marca</p>
+  <div class="pp-mark rv">
+    <span class="script">Do Jeito da Pensato</span>
+    <span class="course-tag">apresenta o curso</span>
+    <strong class="course">Primeiro Passo</strong>
+  </div>
+  <p class="rv muted">O nome é a pergunta que mais chega no seu direct: <i>"por onde eu começo?"</i>. E é também o seu primeiro passo de volta como professora, do jeito que você queria.</p>
+  <p class="pp-promise rv">Eu vou te ensinar a ganhar com a&nbsp;Shopee <em>do&nbsp;jeito que&nbsp;eu&nbsp;faço</em></p>
+  <p class="rv muted">Do zero e na prática, pra você aprender de verdade e seguir com as próprias pernas</p>
+  <div class="chips rv"><span>A cabeça primeiro</span><span>A primeira semana</span><span>Vídeos que não parecem propaganda</span><span>Turma fundadora</span></div>
+</section>
+
+<!-- PILARES -->
+<section class="blush" style="background:var(--blush)">
+  <p class="tarja rv">O que a marca carrega</p>
+  <h2 class="rv">Os seus valores, em todo curso</h2>
+  <div class="pillars">
+    <div class="pillar rv"><h3><i>Verdade</i></h3><p>Indicar só o que usa, falar do que não é perfeito e nunca prometer o que não pode cumprir.</p></div>
+    <div class="pillar rv"><h3><i>Acolhimento</i></h3><p>Autoridade sem arrogância. Encorajar sempre, do jeito que você faz com quem te segue.</p></div>
+    <div class="pillar rv"><h3><i>Prática</i></h3><p>Aprender fazendo, testando e errando, como você aprendeu tudo.</p></div>
+    <div class="pillar rv"><h3><i>Constância</i></h3><p>Tem mês bom e mês fraco. Ninguém é robô, e quem continua é quem colhe.</p></div>
+  </div>
+</section>
+
+<!-- OBJETIVO -->
+<section class="goal">
+  <p class="tarja c rv">O que a gente quer de verdade</p>
+  <blockquote class="rv">Se uma pessoa falar "eu aprendi e eu tô conseguindo", isso que vai ser gratificante pra mim</blockquote>
+  <p class="rv">Foi você que disse. Então é esse o objetivo de tudo o que a gente está montando.</p>
+</section>
+
+<!-- CARTA -->
+<section class="letter">
+  <div class="paper rv">
+    <p>Prima,</p>
+    <p>Você já fez uma marca inteira só sendo você. Agora a gente só está colocando um nome nisso e organizando, pra que mais gente possa aprender do seu jeito.</p>
+    <p>Não precisa ter tudo pronto, nem saber tudo agora. A gente vai um passo de cada vez, com calma e com verdade, como você gosta.</p>
+    <p>E eu tô aqui do seu lado em cada um deles.</p>
+    <div class="sign">Dani</div>
+  </div>
+  <div class="cta-wrap rv" id="fim">
+    <p class="cta-lead">E agora, a página do seu primeiro&nbsp;curso&nbsp;💖</p>
+    <a class="btn" href="curso.html">Ver a página do curso<small>é uma prévia, pra você opinar</small></a>
+  </div>
+</section>
+
+<footer>com carinho</footer>
+
+</div>
+
+
+<script>
+(function(){
+  var root=document.documentElement, marca=document.getElementById('marca');
+  var secs=[].slice.call(marca.children).filter(function(e){return e.tagName==='SECTION'});
+  if(!secs.length) return;
+  root.classList.add('steps');
+  // barra de progresso e voltar
+  var prog=document.createElement('div'); prog.className='progress'; prog.setAttribute('aria-hidden','true');
+  secs.forEach(function(){ var i=document.createElement('i'); i.appendChild(document.createElement('b')); prog.appendChild(i); });
+  document.body.appendChild(prog);
+  var back=document.createElement('button'); back.className='back-step'; back.setAttribute('aria-label','Voltar'); back.textContent='←';
+  document.body.appendChild(back);
+  // botão continuar em cada etapa (menos a última, que já tem o botão do curso)
+  secs.forEach(function(s,k){
+    if(k===secs.length-1) return;
+    var w=document.createElement('div'); w.className='nav-next';
+    var b=document.createElement('button'); b.type='button';
+    b.textContent = k===0 ? 'Abrir a apresentação' : 'Continuar';
+    b.addEventListener('click',function(){ go(k+1) });
+    w.appendChild(b); s.appendChild(w);
+  });
+  var cur=-1, busy=false;
+  function show(n){
+    var s=secs[n]; s.classList.add('on');
+    window.scrollTo(0,0);
+    var rv=s.querySelectorAll('.rv');
+    [].forEach.call(rv,function(e,i){ e.classList.remove('in'); setTimeout(function(){ e.classList.add('in') }, 250 + i*140) });
+    [].forEach.call(prog.children,function(p,i){ p.classList.toggle('done', i<=n && n>0) });
+    root.classList.toggle('no-chrome', n===0);
+    root.classList.toggle('dark', s.classList.contains('goal'));
+    cur=n;
+  }
+  function go(n, fromHash){
+    if(n<0||n>=secs.length||n===cur||busy) return;
+    if(!fromHash){ history.pushState(null,'', n? '#parte'+n : location.pathname); }
+    if(cur<0){ show(n); return; }
+    busy=true; var old=secs[cur]; old.classList.remove('on'); old.classList.add('sai');
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setTimeout(function(){ old.classList.remove('sai'); show(n); busy=false }, reduce?0:360);
+  }
+  back.addEventListener('click',function(){ history.back() });
+  function fromHash(){ var m=/^#parte(\d+)$/.exec(location.hash); return m? Math.min(+m[1],secs.length-1):0 }
+  window.addEventListener('popstate',function(){ go(fromHash(), true) });
+  document.addEventListener('keydown',function(e){ if(e.key==='ArrowRight') go(cur+1); if(e.key==='ArrowLeft') history.back(); });
+  show(fromHash());
+})();
+</script>
+</body>
+</html>
