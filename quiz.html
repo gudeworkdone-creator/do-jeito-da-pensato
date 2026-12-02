@@ -80,7 +80,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}a,button{-webkit-tap-hi
     <div class="photo"><img src="img/sthe.jpg" alt="Sthe"></div>
     <span class="tarja">Um presente pra você 💖</span>
     <h1>Kit inicial: 10 ideias de vídeos pra começar a vender</h1>
-    <p class="muted">Antes de te mandar, quero te conhecer um pouco. São 7 perguntas rápidas, só de tocar, e no final eu te digo com sinceridade se o meu curso faz sentido pra você agora.</p>
+    <p class="muted">Antes de te mandar, quero te conhecer um pouco. São 9 perguntas rápidas, só de tocar, e no final eu te digo com sinceridade se o meu curso faz sentido pra você agora.</p>
     <div class="gift"><b>Dentro do kit</b><ul><li>10 ideias de vídeos fáceis de adaptar</li><li>Ganchos prontos pra testar</li><li>Checklist antes de publicar</li><li>Um mini desafio de 3 dias</li></ul></div>
     <button class="btn" type="button" data-next>Começar</button>
   </section>
@@ -104,32 +104,44 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}a,button{-webkit-tap-hi
     <button class="back" type="button" data-prev>voltar</button>
   </section>
 
-  <section class="step" data-step="4" data-q="q3">
-    <h2>Você tem 18 anos ou mais?</h2>
-    <div class="opts"><button class="opt" type="button">Sim</button><button class="opt" type="button">Não</button></div>
+  <section class="step" data-step="4" data-q="q8">
+    <h2>Você já é afiliada da Shopee?</h2>
+    <div class="opts"><button class="opt" type="button">Ainda não</button><button class="opt" type="button">Sou, mas ainda não ganhei nada</button><button class="opt" type="button">Sou e já ganho alguma coisa</button></div>
     <button class="back" type="button" data-prev>voltar</button>
   </section>
 
-  <section class="step" data-step="5" data-q="q4">
+  <section class="step" data-step="5" data-q="q3">
+    <h2>Qual a sua idade?</h2>
+    <div class="opts"><button class="opt" type="button">Menos de 18</button><button class="opt" type="button">De 18 a 24</button><button class="opt" type="button">De 25 a 34</button><button class="opt" type="button">De 35 a 44</button><button class="opt" type="button">45 ou mais</button></div>
+    <button class="back" type="button" data-prev>voltar</button>
+  </section>
+
+  <section class="step" data-step="6" data-q="q9">
+    <h2>Hoje, o que mais ocupa o seu dia?</h2>
+    <div class="opts"><button class="opt" type="button">Trabalho fora</button><button class="opt" type="button">Trabalho em casa</button><button class="opt" type="button">Cuido da casa e da família</button><button class="opt" type="button">Estudo</button></div>
+    <button class="back" type="button" data-prev>voltar</button>
+  </section>
+
+  <section class="step" data-step="7" data-q="q4">
     <h2>Quanto tempo por semana você consegue dedicar a isso?</h2>
     <div class="opts"><button class="opt" type="button">Menos de 1 hora</button><button class="opt" type="button">De 1 a 3 horas</button><button class="opt" type="button">Mais de 3 horas</button></div>
     <button class="back" type="button" data-prev>voltar</button>
   </section>
 
-  <section class="step" data-step="6" data-q="q5">
+  <section class="step" data-step="8" data-q="q5">
     <h2>O que você espera de começar com a Shopee?</h2>
     <div class="opts"><button class="opt" type="button">Ganhar dinheiro rápido</button><button class="opt" type="button">Construir aos poucos, com constância</button><button class="opt" type="button">Ainda não sei, quero entender</button></div>
     <button class="back" type="button" data-prev>voltar</button>
   </section>
 
-  <section class="step" data-step="7" data-q="q6">
+  <section class="step" data-step="9" data-q="q6">
     <h2>O que mais te trava hoje?</h2>
     <div class="opts"><button class="opt" type="button">Não sei por onde começar</button><button class="opt" type="button">Vergonha de aparecer ou do que vão pensar</button><button class="opt" type="button">Falta de tempo</button><button class="opt" type="button">Medo de não dar certo</button></div>
     <button class="back" type="button" data-prev>voltar</button>
   </section>
 
   <!-- contato -->
-  <section class="step" data-step="8">
+  <section class="step" data-step="10">
     <h2>Pra onde eu mando o seu presente?</h2>
     <form id="form" novalidate>
       <label for="nome">Seu nome</label>
@@ -148,14 +160,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}a,button{-webkit-tap-hi
   </section>
 
   <!-- resultado -->
-  <section class="step result" data-step="9">
+  <section class="step result" data-step="11">
     <div id="res"></div>
     <a class="btn" id="baixar" href="kit-inicial.pdf" target="_blank" rel="noopener">Baixar meu kit</a>
     <p class="small" id="depois"></p>
   </section>
 
   <!-- final do "ainda não" -->
-  <section class="step result" data-step="10">
+  <section class="step result" data-step="12">
     <span class="tarja" style="margin:0 auto 14px">Obrigada por responder 💖</span>
     <h2>Seu kit abriu em outra aba</h2>
     <p class="muted">Escolhe uma ideia, testa e me conta no grupo como foi. Quando fizer sentido pra você, o curso vai estar aqui.</p>
@@ -167,14 +179,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}a,button{-webkit-tap-hi
 (function(){
   var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxqyXH0G035Rt70q2-Arc9XcwIKa4zA9fExQmL7MvoD7_-qDnlzYMvlZHneuZspqpnn/exec'; // endereço do Apps Script que grava na planilha
   var steps=[].slice.call(document.querySelectorAll('.step')), bar=document.getElementById('bar');
-  var QTD=8, cur=0, ans={}, resultado='';
+  var QTD=10, cur=0, ans={}, resultado='';
   for(var i=0;i<QTD;i++){ bar.appendChild(document.createElement('i')); }
   var origem=(new URLSearchParams(location.search).get('o')||'direto').slice(0,40);
 
   function go(n){
     steps.forEach(function(s){ s.classList.toggle('on', +s.dataset.step===n); });
     [].forEach.call(bar.children,function(b,i){ b.classList.toggle('on', i<Math.min(n,QTD)); });
-    bar.style.visibility = n>=9 ? 'hidden' : 'visible';
+    bar.style.visibility = n>=11 ? 'hidden' : 'visible';
     cur=n; window.scrollTo(0,0);
   }
   document.querySelectorAll('[data-next]').forEach(function(b){ b.addEventListener('click',function(){ go(cur+1); }); });
@@ -193,7 +205,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}a,button{-webkit-tap-hi
 
   function calcula(){
     if(ans.q7==='Não, acho que não é pra mim') return {ok:false, motivo:'objetivo'};
-    if(ans.q3==='Não') return {ok:false, motivo:'idade'};
+    if(ans.q3==='Menos de 18') return {ok:false, motivo:'idade'};
     if(ans.q5==='Ganhar dinheiro rápido') return {ok:false, motivo:'rapido'};
     if(ans.q4==='Menos de 1 hora' && ans.q2==='Não tenho') return {ok:false, motivo:'tempo'};
     return {ok:true};
@@ -231,12 +243,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}a,button{-webkit-tap-hi
       depois.textContent='O kit é seu do mesmo jeito.';
     }
     var telFmt = tel.length>=10 ? '('+tel.slice(0,2)+') '+tel.slice(2,tel.length-4)+'-'+tel.slice(-4) : tel;
-    envia({nome:nome,whatsapp:telFmt,email:email,aceite:'sim',resultado:resultado,q1:ans.q1,q2:ans.q2,q3:ans.q3,q4:ans.q4,q5:ans.q5,q6:ans.q6,q7:ans.q7,origem:origem,site:form.site.value});
-    go(9);
+    envia({nome:nome,whatsapp:telFmt,email:email,aceite:'sim',resultado:resultado,q1:ans.q1,q2:ans.q2,q3:ans.q3,q4:ans.q4,q5:ans.q5,q6:ans.q6,q7:ans.q7,q8:ans.q8,q9:ans.q9,origem:origem,site:form.site.value});
+    go(11);
   });
 
   document.getElementById('baixar').addEventListener('click',function(){
-    setTimeout(function(){ if(resultado==='SIM'){ location.href='curso.html'; } else { go(10); } }, 700);
+    setTimeout(function(){ if(resultado==='SIM'){ location.href='curso.html'; } else { go(12); } }, 700);
   });
 
   function envia(dados){
