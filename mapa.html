@@ -60,6 +60,20 @@ h1{font-family:var(--display);font-weight:400;font-size:1.7rem;line-height:1.1}
   .br::before,.branches .br:nth-child(n+4)::before{display:block;left:-20px;top:22px;width:18px;height:0;border-left:0;border-top:2px dashed #E7B3C4}
   .center{margin-bottom:18px}
 }
+.offer{max-width:860px;margin:0 auto 30px;background:#fff;border:2px solid var(--rose);border-radius:22px;padding:18px 20px;position:relative;z-index:2}
+.offer h2{font-family:var(--display);font-weight:400;font-size:1.35rem;margin-bottom:12px;text-align:center}
+.offer-grid{display:grid;grid-template-columns:220px 1fr;gap:22px}
+.lbl{font-size:.72rem;font-weight:800;letter-spacing:.06em;color:var(--cocoa);margin-bottom:6px}
+.price{background:var(--blush);border-radius:16px;padding:14px 16px;align-self:start}
+.price .big{font-family:var(--display);font-size:2.6rem;line-height:1;color:var(--plum);margin-bottom:4px}
+.price p{font-size:.86rem;margin-bottom:6px;text-wrap:pretty}
+.price .after{color:var(--cocoa);font-size:.8rem}
+.inc{list-style:none}
+.inc li{position:relative;padding:5px 0 5px 22px;font-size:.9rem;border-top:1px solid #F6E7EB;text-wrap:pretty}
+.inc li::before{content:"♥";position:absolute;left:2px;top:5px;color:var(--rose);font-size:.8rem}
+.inc.opt li::before{content:"+";font-weight:800;left:4px}
+.offer .note{font-size:.78rem;color:var(--cocoa);margin-top:6px}
+@media (max-width:640px){.offer-grid{grid-template-columns:1fr;gap:14px}}
 </style>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#F7DDE2">
@@ -92,6 +106,37 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}a,button{-webkit-tap-hi
     <b>Primeiro Passo</b>
     <small>curso perpétuo · R$ 67 na turma fundadora · vendas antes do Natal (meta: 15/12)</small>
   </div>
+
+  <section class="offer" aria-label="O que estamos vendendo">
+    <h2>O que estamos vendendo</h2>
+    <div class="offer-grid">
+      <div class="price">
+        <p class="lbl">Preço</p>
+        <p class="big">R$ 67</p>
+        <p>turma fundadora, à vista no Pix ou em até 5x no cartão</p>
+        <p class="after">Quando todas as aulas estiverem prontas: <b>R$ 147</b></p>
+        <p class="after">Quem entrar agora paga uma vez só e não paga a diferença</p>
+      </div>
+      <div>
+        <p class="lbl">O que a aluna recebe</p>
+        <ul class="inc">
+          <li><b>Curso Primeiro Passo</b>, 8 módulos, acesso por 1 ano</li>
+          <li><b>Sua primeira semana</b>: do cadastro ao primeiro vídeo postado com link</li>
+          <li><b>Encontro ao vivo</b> com a Sthe, uma vez por mês, a partir de janeiro</li>
+          <li><b>Grupo de alunas</b> no WhatsApp</li>
+          <li><b>Calculadora de comissão</b>, de presente</li>
+          <li><b>Kit inicial: 10 ideias de vídeos</b>, de presente</li>
+          <li><b>Garantia</b> até 7 dias depois da última aula</li>
+        </ul>
+        <p class="lbl" style="margin-top:12px">Extras opcionais na hora de pagar</p>
+        <ul class="inc opt">
+          <li><b>Roteiros prontos</b> "comenta que te mando o link": + R$ 19,90</li>
+          <li><b>Modelos de stories</b> no Canva: + R$ 14,90</li>
+        </ul>
+        <p class="note">Os extras só entram na venda quando estiverem prontos.</p>
+      </div>
+    </div>
+  </section>
 
   <div class="branches">
     <section class="br done">
@@ -162,21 +207,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}a,button{-webkit-tap-hi
     </section>
   </div>
 
-  <div class="branches" style="grid-template-columns:1fr;margin-top:16px">
-    <section class="br later" style="max-width:720px;margin:0 auto;width:100%">
-      <h2><span class="n" style="background:var(--todo)">+</span>Depois, sem pressa</h2><p class="when">ideias guardadas, nada decidido</p>
-      <ul>
-        <li><i class="dot todo"></i><span>Encontros de análise de perfil (extra pago)</span><i class="who j">juntos</i></li>
-        <li><i class="dot todo"></i><span>Próximos cursos da marca: Edição, Parcerias, Mentoria</span><i class="who j">juntos</i></li>
-      </ul>
-    </section>
-  </div>
 </div>
 
 <div class="next">
   <h3>O próximo passo da Sthe <small style="font-family:var(--body);font-size:.8rem;color:var(--cocoa)">até 04/12</small></h3>
   <ol>
-    <li>Mandar os prints de mensagens "como você faz?"</li>
+    <li>Mandar os prints de mensagens "como você&nbsp;faz?"</li>
     <li>Confirmar a garantia</li>
     <li>Gravar e editar o vídeo da página com o guia</li>
       </ol>
