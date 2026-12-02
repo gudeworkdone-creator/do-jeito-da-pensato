@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mapa do projeto · Primeiro Passo</title>
+<style>
+:root{
+  --paper:#FFF6F7;--blush:#F7DDE2;--rose:#E0457B;--rose-d:#B42D5C;--brand:#C2306A;--plum:#3A1F2B;--cocoa:#86656C;--line:#EFD3D9;
+  --ok:#2E8B57;--okbg:#E7F5EC;--doing:#C98A12;--doingbg:#FFF4D9;--todo:#8A7C80;--todobg:#F2ECEE;
+  --display:'Gloock',Georgia,serif;--script:'Allura',cursive;--body:'Figtree',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);font-family:var(--body);color:var(--plum);line-height:1.4;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom))}
+header{text-align:center;margin-bottom:6px}
+.brand{font-family:var(--script);color:var(--brand);-webkit-text-stroke:.5px var(--brand);font-size:min(2.2rem,9vw);white-space:nowrap;line-height:1.1}
+h1{font-family:var(--display);font-weight:400;font-size:1.7rem;line-height:1.1}
+.sub{color:var(--cocoa);font-size:.9rem;margin-top:4px}
+.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 14px;margin:14px 0 18px;font-size:.82rem}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:50%;flex:0 0 auto;display:inline-block}
+.dot.ok{background:var(--ok)}.dot.doing{background:var(--doing)}.dot.todo{background:#fff;border:2px solid var(--todo)}
+.who{display:inline-block;font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.who.s{background:#FCE1EA;color:var(--rose-d)}.who.d{background:#E9E3F7;color:#5A3F9A}.who.l{background:#E3F0F7;color:#2F6B8A}.who.j{background:#F1EAE0;color:#7A5A2A}
+
+/* mapa */
+.map{position:relative}
+.center{position:relative;z-index:2;margin:0 auto 26px;max-width:340px;text-align:center;background:var(--plum);color:#fff;border-radius:22px;padding:16px 18px}
+.center .s{font-family:var(--script);color:#F7A9C2;font-size:1.6rem;line-height:1.1;white-space:nowrap}
+.center b{display:block;font-family:var(--display);font-weight:400;font-size:1.7rem;line-height:1.1}
+.center small{display:block;color:#EBD9DE;font-size:.82rem;margin-top:6px}
+.branches{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;position:relative}
+.branches::before{content:"";position:absolute;left:16.6%;right:16.6%;top:-14px;border-top:2px dashed #E7B3C4}
+.br{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:14px 14px 10px;min-width:0}
+.br::before{content:"";position:absolute;left:50%;top:-16px;height:16px;border-left:2px dashed #E7B3C4}
+.br h2{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:400;font-size:1.15rem;line-height:1.15;margin-bottom:2px}
+.br h2 .n{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--rose);color:#fff;font-family:var(--body);font-weight:800;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+.br .when{font-size:.76rem;color:var(--cocoa);margin:0 0 8px 34px}
+.br ul{list-style:none}
+.br li{display:grid;grid-template-columns:14px 1fr auto;gap:8px;align-items:start;padding:6px 0;border-top:1px solid #F6E7EB;font-size:.88rem}
+.br li .dot{margin-top:4px}
+.br li span{min-width:0;text-wrap:pretty}
+.br.done{border-color:#BFE3CD}
+.branches .br:nth-child(n+4)::before{display:none}
+.br.later{background:#FBF8F9;border-style:dashed}
+.next{margin:26px auto 0;max-width:720px;background:#fff;border:2px solid var(--rose);border-radius:18px;padding:16px 18px}
+.next h3{font-family:var(--display);font-weight:400;font-size:1.25rem;margin-bottom:6px}
+.next ol{margin-left:20px;font-size:.92rem}
+.next li{padding:3px 0}
+.upd{text-align:center;font-size:.75rem;color:var(--cocoa);margin-top:16px}
+@media (max-width:860px){
+  .branches .br:nth-child(n+4)::before{display:none}
+  .branches{grid-template-columns:1fr 1fr}
+  .branches::before{display:none}
+  .br::before{display:none}
+}
+@media (max-width:560px){
+  .branches{grid-template-columns:1fr;padding-left:18px;border-left:2px dashed #E7B3C4;margin-left:6px}
+  .br::before,.branches .br:nth-child(n+4)::before{display:block;left:-20px;top:22px;width:18px;height:0;border-left:0;border-top:2px dashed #E7B3C4}
+  .center{margin-bottom:18px}
+}
+</style>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F7DDE2">
+<meta name="format-detection" content="telephone=no">
+<link rel="preload" href="fonts/allura-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/gloock-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Gloock';font-style:normal;font-weight:400;font-display:block;src:url(fonts/gloock-400.woff2) format('woff2')}
+@font-face{font-family:'Allura';font-style:normal;font-weight:400;font-display:block;src:url(fonts/allura-400.woff2) format('woff2')}
+@font-face{font-family:'Lora';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/lora-500.woff2) format('woff2')}
+@font-face{font-family:'Lora';font-style:italic;font-weight:500;font-display:swap;src:url(fonts/lora-500-italic.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/figtree-var.woff2) format('woff2')}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}a,button{-webkit-tap-highlight-color:transparent}</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">Do Jeito da Pensato</div>
+  <h1>Mapa do projeto</h1>
+  <p class="sub">Tudo o que já existe e o que falta, num lugar só</p>
+</header>
+
+<div class="legend">
+  <span><i class="dot ok"></i>pronto</span><span><i class="dot doing"></i>andando</span><span><i class="dot todo"></i>falta</span>
+  <span><i class="who s">Sthe</i></span><span><i class="who d">Dani</i></span><span><i class="who l">Lucas</i></span><span><i class="who j">juntos</i></span>
+</div>
+
+<div class="map">
+  <div class="center">
+    <span class="s">Do Jeito da Pensato</span>
+    <b>Primeiro Passo</b>
+    <small>curso perpétuo · R$ 67 na turma fundadora · vendas no começo de janeiro (sugestão)</small>
+  </div>
+
+  <div class="branches">
+    <section class="br done">
+      <h2><span class="n">1</span>Marca</h2><p class="when">pronto</p>
+      <ul>
+        <li><i class="dot ok"></i><span>Nome: Do Jeito da Pensato · Primeiro Passo</span><i class="who j">juntos</i></li>
+        <li><i class="dot ok"></i><span>Apresentação da marca</span><i class="who d">Dani</i></li>
+        <li><i class="dot ok"></i><span>Kit de identidade (cores, fontes, logos)</span><i class="who d">Dani</i></li>
+      </ul>
+    </section>
+
+    <section class="br">
+      <h2><span class="n">2</span>Página do curso</h2><p class="when">agora</p>
+      <ul>
+        <li><i class="dot ok"></i><span>Promessa, oferta e preço</span><i class="who j">juntos</i></li>
+        <li><i class="dot ok"></i><span>Página pronta, com números e comentários reais</span><i class="who d">Dani</i></li>
+        <li><i class="dot ok"></i><span>Prévia da compra</span><i class="who d">Dani</i></li>
+        <li><i class="dot ok"></i><span>Guia do vídeo (PDF)</span><i class="who d">Dani</i></li>
+        <li><i class="dot todo"></i><span>Prints de mensagens "como você faz?"</span><i class="who s">Sthe</i></li>
+        <li><i class="dot todo"></i><span>Confirmar a garantia</span><i class="who s">Sthe</i></li>
+        <li><i class="dot todo"></i><span>Gravar o vídeo da página</span><i class="who s">Sthe</i></li>
+        <li><i class="dot todo"></i><span>Editar o vídeo e colocar na página</span><i class="who d">Dani</i></li>
+      </ul>
+    </section>
+
+    <section class="br">
+      <h2><span class="n">3</span>Esquenta</h2><p class="when">dezembro, junto com a página</p>
+      <ul>
+        <li><i class="dot ok"></i><span>Kit inicial: 10 ideias de vídeos</span><i class="who s">Sthe</i></li>
+        <li><i class="dot doing"></i><span>Kit com a identidade visual</span><i class="who l">Lucas</i></li>
+        <li><i class="dot ok"></i><span>Ideias pros stories e pro grupo (PDF)</span><i class="who d">Dani</i></li>
+        <li><i class="dot ok"></i><span>Página de perguntas que entrega o kit</span><i class="who d">Dani</i></li>
+        <li><i class="dot doing"></i><span>Ligar a página à planilha de contatos</span><i class="who d">Dani</i></li>
+        <li><i class="dot todo"></i><span>Começar enquetes e stories</span><i class="who s">Sthe</i></li>
+      </ul>
+    </section>
+
+    <section class="br">
+      <h2><span class="n">4</span>Curso e aulas</h2><p class="when">antes de abrir: só as primeiras</p>
+      <ul>
+        <li><i class="dot ok"></i><span>Lista de aulas organizada</span><i class="who d">Dani</i></li>
+        <li><i class="dot todo"></i><span>Primeiras aulas: boas-vindas, a cabeça, o que esperar, cadastro, primeira semana</span><i class="who s">Sthe</i></li>
+        <li><i class="dot todo"></i><span>Resto das aulas, aos poucos, depois que abrir</span><i class="who s">Sthe</i></li>
+        <li><i class="dot todo"></i><span>Calculadora de comissão (presente)</span><i class="who d">Dani</i></li>
+        <li><i class="dot todo"></i><span>Encontro ao vivo, 1 vez por mês, a partir de janeiro</span><i class="who s">Sthe</i></li>
+      </ul>
+    </section>
+
+    <section class="br">
+      <h2><span class="n">5</span>Kiwify</h2><p class="when">depois da página</p>
+      <ul>
+        <li><i class="dot todo"></i><span>Criar a conta (documentos e banco)</span><i class="who s">Sthe</i></li>
+        <li><i class="dot todo"></i><span>Configurar produto, preço e garantia</span><i class="who j">juntos</i></li>
+        <li><i class="dot todo"></i><span>Área de aulas e grupo de alunas</span><i class="who d">Dani</i></li>
+        <li><i class="dot todo"></i><span>Extra: roteiros prontos</span><i class="who l">Lucas</i></li>
+        <li><i class="dot todo"></i><span>Extra: modelos de stories</span><i class="who d">Dani</i></li>
+      </ul>
+    </section>
+
+    <section class="br">
+      <h2><span class="n">6</span>Lançamento</h2><p class="when">fim de dezembro e começo de janeiro</p>
+      <ul>
+        <li><i class="dot todo"></i><span>Comprar o domínio</span><i class="who s">Sthe</i></li>
+        <li><i class="dot todo"></i><span>Colocar a página no domínio e ligar o pagamento</span><i class="who d">Dani</i></li>
+        <li><i class="dot todo"></i><span>Anunciar no grupo e nos stories</span><i class="who s">Sthe</i></li>
+        <li><i class="dot todo"></i><span>Abrir as vendas</span><i class="who s">Sthe</i></li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="branches" style="grid-template-columns:1fr;margin-top:16px">
+    <section class="br later" style="max-width:720px;margin:0 auto;width:100%">
+      <h2><span class="n" style="background:var(--todo)">+</span>Depois, sem pressa</h2><p class="when">ideias guardadas, nada decidido</p>
+      <ul>
+        <li><i class="dot todo"></i><span>Encontros de análise de perfil (extra pago)</span><i class="who j">juntos</i></li>
+        <li><i class="dot todo"></i><span>Próximos cursos da marca: Edição, Parcerias, Mentoria</span><i class="who j">juntos</i></li>
+      </ul>
+    </section>
+  </div>
+</div>
+
+<div class="next">
+  <h3>O próximo passo da Sthe</h3>
+  <ol>
+    <li>Mandar os prints de mensagens "como você faz?"</li>
+    <li>Confirmar a garantia</li>
+    <li>Gravar o vídeo da página com o guia</li>
+    <li>Começar o esquenta no grupo e nos stories, no seu ritmo</li>
+  </ol>
+</div>
+<p class="upd">Atualizado em 02/12/2026</p>
+</div>
+</body>
+</html>
