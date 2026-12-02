@@ -74,6 +74,25 @@ h1{font-family:var(--display);font-weight:400;font-size:1.7rem;line-height:1.1}
 .inc.opt li::before{content:"+";font-weight:800;left:4px}
 .offer .note{font-size:.78rem;color:var(--cocoa);margin-top:6px}
 @media (max-width:640px){.offer-grid{grid-template-columns:1fr;gap:14px}}
+.links{max-width:860px;margin:0 auto 30px;background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:18px 20px;position:relative;z-index:2}
+.links h2{font-family:var(--display);font-weight:400;font-size:1.35rem;text-align:center}
+.links .sub{text-align:center;margin:2px 0 14px}
+.lk-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lk{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid var(--line);border-radius:16px;text-decoration:none;color:var(--plum);background:var(--paper);min-width:0}
+.lk:active{transform:scale(.98)}
+.lk .ic{flex:0 0 auto;width:38px;height:38px;border-radius:12px;background:var(--blush);display:flex;align-items:center;justify-content:center;font-size:1.15rem}
+.lk b{display:block;font-size:.95rem}
+.lk small{display:block;color:var(--cocoa);font-size:.8rem;line-height:1.3;text-wrap:pretty}
+.lk .go{margin-left:auto;flex:0 0 auto;color:var(--rose);font-weight:800}
+.share{margin-top:14px;background:var(--blush);border-radius:16px;padding:12px 14px}
+.share .lbl{margin-bottom:8px}
+.sh{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid #F0C9D4;font-size:.88rem}
+.sh:first-of-type{border-top:0}
+.sh span{min-width:0;flex:1}
+.sh code{display:block;font-family:var(--body);font-size:.74rem;color:var(--cocoa);overflow-wrap:anywhere}
+.cp{flex:0 0 auto;border:0;border-radius:999px;background:var(--rose);color:#fff;font:800 .78rem var(--body);padding:8px 14px;cursor:pointer}
+.cp.ok{background:var(--ok)}
+@media (max-width:640px){.lk-grid{grid-template-columns:1fr}}
 </style>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#F7DDE2">
@@ -137,6 +156,25 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}a,button{-webkit-tap-hi
     </div>
   </section>
 
+
+  <section class="links" aria-label="Todos os links">
+    <h2>Todos os links</h2>
+    <p class="sub">Tudo o que já está no ar, pra você abrir quando quiser</p>
+    <div class="lk-grid">
+      <a class="lk" href="index.html"><span class="ic">💖</span><span><b>Apresentação da marca</b><small>Do Jeito da Pensato, o nome e a ideia</small></span><span class="go">›</span></a>
+      <a class="lk" href="curso.html"><span class="ic">📄</span><span><b>Página do curso</b><small>prévia, ainda sem o seu vídeo</small></span><span class="go">›</span></a>
+      <a class="lk" href="checkout.html"><span class="ic">🛒</span><span><b>Prévia da compra</b><small>como fica na hora de pagar, com o extra</small></span><span class="go">›</span></a>
+      <a class="lk" href="quiz.html?o=mapa"><span class="ic">🎁</span><span><b>Página do presente</b><small>as perguntas que entregam o kit</small></span><span class="go">›</span></a>
+      <a class="lk" href="kit-inicial.pdf" target="_blank" rel="noopener"><span class="ic">✨</span><span><b>Kit: 10 ideias de vídeos</b><small>o PDF que a pessoa baixa no presente</small></span><span class="go">›</span></a>
+      <a class="lk" href="mapa.html"><span class="ic">🗺️</span><span><b>Este mapa</b><small>salva nos favoritos pra acompanhar</small></span><span class="go">›</span></a>
+    </div>
+    <div class="share">
+      <p class="lbl">PRA DIVULGAR O PRESENTE</p>
+      <div class="sh"><span><b>No grupo de achadinhos</b><code>https://gudeworkdone-creator.github.io/do-jeito-da-pensato/quiz.html?o=grupo</code></span><button class="cp" data-u="https://gudeworkdone-creator.github.io/do-jeito-da-pensato/quiz.html?o=grupo">Copiar</button></div>
+      <div class="sh"><span><b>Nos stories</b><code>https://gudeworkdone-creator.github.io/do-jeito-da-pensato/quiz.html?o=stories</code></span><button class="cp" data-u="https://gudeworkdone-creator.github.io/do-jeito-da-pensato/quiz.html?o=stories">Copiar</button></div>
+    </div>
+  </section>
+
   <div class="branches">
     <section class="br done">
       <h2><span class="n">1</span>Marca</h2><p class="when">pronto</p>
@@ -168,7 +206,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}a,button{-webkit-tap-hi
         <li><i class="dot doing"></i><span>Kit com a identidade visual</span><i class="who l">Lucas</i></li>
         <li><i class="dot ok"></i><span>Ideias pros stories e pro grupo (PDF)</span><i class="who d">Dani</i></li>
         <li><i class="dot ok"></i><span>Página de perguntas que entrega o kit</span><i class="who d">Dani</i></li>
-        <li><i class="dot doing"></i><span>Ligar a página à planilha de contatos</span><i class="who d">Dani</i></li>
+        <li><i class="dot ok"></i><span>Ligar a página à planilha de contatos</span><i class="who d">Dani</i></li>
         <li><i class="dot todo"></i><span>Começar enquetes e stories</span><i class="who s">Sthe</i></li>
       </ul>
     </section>
@@ -217,5 +255,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}a,button{-webkit-tap-hi
 </div>
 <p class="upd">Atualizado em 02/12/2026 · lançamento antes do Natal</p>
 </div>
+<script>
+document.querySelectorAll('.cp').forEach(function(b){b.addEventListener('click',function(){
+  var u=b.dataset.u;function ok(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1800)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,function(){prompt('Copie o link:',u)})}else{prompt('Copie o link:',u)}
+})});
+</script>
 </body>
 </html>
