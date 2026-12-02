@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guia do vídeo · Primeiro Passo</title>
+<style>
+:root{
+  --paper:#FFF6F7;--blush:#F7DDE2;--rose:#E0457B;--rose-d:#B42D5C;--plum:#3A1F2B;--cocoa:#86656C;--line:#EFD3D9;--tarja:#FFF1BF;
+  --display:'Gloock',Georgia,serif;--script:'Allura',cursive;--body:'Figtree',system-ui,sans-serif;--tarjaf:'Lora',Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#EBDDE0;font-family:var(--body);color:var(--plum);line-height:1.6;-webkit-font-smoothing:antialiased}
+.page{max-width:480px;margin:0 auto;background:var(--paper)}
+section{padding:40px 22px}
+p{margin-bottom:12px;text-wrap:pretty}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance}
+.tarja{display:table;font-family:var(--tarjaf);font-weight:500;background:var(--tarja);padding:4px 12px 5px;margin:0 0 16px -2px;transform:rotate(-1.4deg)}
+.muted{color:var(--cocoa)}
+
+/* capa */
+.cover{background:linear-gradient(180deg,var(--blush),var(--paper));text-align:center;padding-top:calc(44px + env(safe-area-inset-top))}
+.cover .brand{font-family:var(--script);color:#C2306A;-webkit-text-stroke:.5px #C2306A;font-size:min(2.4rem,9.5vw);white-space:nowrap;line-height:1.1}
+.cover h1{font-size:2.2rem;line-height:1.1;margin:14px 0 10px}
+.cover .lead{font-family:var(--tarjaf);font-style:italic;color:var(--cocoa);max-width:30ch;margin:0 auto}
+
+/* objetivo */
+.goal{background:var(--plum);color:#fff;border-radius:22px;padding:22px;margin:22px 0 0}
+.goal b{font-family:var(--display);font-weight:400;font-size:1.35rem;line-height:1.25;display:block;margin-top:6px}
+.goal small{color:#F7A9C2;font-family:var(--tarjaf);font-style:italic;font-size:.95rem}
+
+/* caminho */
+.path{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.path span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:.8rem}
+
+/* blocos */
+.block{position:relative;background:#fff;border-radius:22px;padding:22px 20px 18px;margin-top:18px;box-shadow:0 12px 30px -20px rgba(58,31,43,.45)}
+.block .num{position:absolute;top:-14px;left:18px;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#EC5C90,#B42D5C);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:1.05rem}
+.block .time{float:right;font-size:.78rem;color:var(--cocoa);margin-top:2px}
+.block h2{font-size:1.5rem;line-height:1.15;margin:6px 0 4px}
+.block .why{font-family:var(--tarjaf);font-style:italic;color:var(--rose-d);margin-bottom:12px}
+.block h3{font-family:var(--body);font-weight:800;font-size:.82rem;color:var(--cocoa);margin:14px 0 6px}
+.block ul{list-style:none}
+.block li{position:relative;padding:5px 0 5px 22px;font-size:.95rem;text-wrap:pretty}
+.block li::before{content:"♥";position:absolute;left:2px;top:5px;color:var(--rose);font-size:.85rem}
+.tech{background:var(--blush);border-radius:14px;padding:12px 14px;margin-top:12px;font-size:.92rem}
+.tech b{color:var(--rose-d)}
+.screen{font-size:.85rem;color:var(--cocoa);margin-top:10px}
+.screen::before{content:"Na tela: ";font-weight:800;color:var(--plum)}
+.bridge{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:.92rem}
+.bridge i{font-style:normal;color:var(--rose);font-size:1.2rem;line-height:1.2}
+.bridge em{font-family:var(--tarjaf);font-style:italic}
+
+/* dicas */
+.tips{display:grid;gap:10px}
+.tip{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.tip b{display:block;margin-bottom:2px}
+.tip span{font-size:.9rem;color:var(--cocoa)}
+.check li{list-style:none;padding:8px 0 8px 30px;position:relative;border-bottom:1px solid var(--line);font-size:.95rem}
+.check li::before{content:"";position:absolute;left:2px;top:11px;width:16px;height:16px;border:2px solid var(--rose);border-radius:5px}
+.end{text-align:center;padding-bottom:calc(50px + env(safe-area-inset-bottom))}
+.end .sig{font-family:var(--script);color:var(--rose);font-size:2.4rem;line-height:1}
+.back{display:block;text-align:center;font-size:.85rem;padding:12px;color:#F7A9C2;background:var(--plum);text-decoration:none}
+</style>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F7DDE2">
+<meta name="format-detection" content="telephone=no">
+<link rel="preload" href="fonts/allura-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/gloock-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Gloock';font-style:normal;font-weight:400;font-display:block;src:url(fonts/gloock-400.woff2) format('woff2')}
+@font-face{font-family:'Allura';font-style:normal;font-weight:400;font-display:block;src:url(fonts/allura-400.woff2) format('woff2')}
+@font-face{font-family:'Lora';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/lora-500.woff2) format('woff2')}
+@font-face{font-family:'Lora';font-style:italic;font-weight:500;font-display:swap;src:url(fonts/lora-500-italic.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/figtree-var.woff2) format('woff2')}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}a,button{-webkit-tap-highlight-color:transparent}</style>
+</head>
+<body>
+<div class="page">
+<a class="back" href="index.html">Do Jeito da Pensato</a>
+
+<section class="cover">
+  <div class="brand">Do Jeito da Pensato</div>
+  <h1>Guia do vídeo da página</h1>
+  <p class="lead">Não é roteiro pra decorar. É o caminho, pra você falar do seu jeito sabendo onde quer chegar</p>
+  <div class="goal">
+    <small>o objetivo do vídeo inteiro</small>
+    <b>Em 3 a 5 minutos, a pessoa pensar: "ela é como eu, o jeito dela funciona e eu consigo começar"</b>
+  </div>
+  <div class="path"><span>1 Gancho</span><span>2 Quem sou eu</span><span>3 A verdade</span><span>4 O meu jeito</span><span>5 O curso</span><span>6 Turma fundadora</span><span>7 Convite</span></div>
+</section>
+
+<section>
+  <p class="tarja">As 7 partes do vídeo</p>
+  <p class="muted">Cada parte tem um objetivo, os pontos que precisam aparecer e uma ponte pra próxima. As frases nas pontes são só ideias, fala do seu jeito.</p>
+
+  <div class="block">
+    <span class="num">1</span><span class="time">até 15 segundos</span>
+    <h2>Gancho</h2>
+    <p class="why">Fazer a pessoa parar de rolar</p>
+    <h3>O que precisa aparecer</h3>
+    <ul>
+      <li>O vídeo da lava-louça e as 481 mil visualizações</li>
+      <li>A curiosidade: o que tem por trás disso?</li>
+    </ul>
+    <div class="tech"><b>Técnica:</b> comece pelo resultado, não por você. A apresentação vem depois. Os primeiros 3 segundos decidem se a pessoa fica.</div>
+    <p class="screen">o vídeo da louça e o número de visualizações</p>
+    <div class="bridge"><i>→</i><span>Ponte: <em>"deixa eu te contar o que tem por trás disso"</em></span></div>
+  </div>
+
+  <div class="block">
+    <span class="num">2</span><span class="time">cerca de 30 segundos</span>
+    <h2>Quem sou eu</h2>
+    <p class="why">Fazer a pessoa se sentir perto de você</p>
+    <h3>O que precisa aparecer</h3>
+    <ul>
+      <li>As perguntas que mais chegam: "como você faz?", "por onde eu começo?"</li>
+      <li>Que você indica o que usa desde que entrou na internet, e com a Shopee isso virou trabalho</li>
+      <li>Que você demorou pra fazer o curso porque queria fazer do jeito certo</li>
+    </ul>
+    <div class="tech"><b>Técnica:</b> espelho. Quando você fala as perguntas que ela mesma já pensou, ela se reconhece e continua assistindo.</div>
+    <p class="screen">prints de mensagens perguntando "como você faz?"</p>
+    <div class="bridge"><i>→</i><span>Ponte: <em>"e antes de tudo, eu preciso te falar uma coisa que quase ninguém fala"</em></span></div>
+  </div>
+
+  <div class="block">
+    <span class="num">3</span><span class="time">cerca de 40 segundos</span>
+    <h2>A verdade</h2>
+    <p class="why">Ganhar confiança falando o que os outros escondem</p>
+    <h3>O que precisa aparecer</h3>
+    <ul>
+      <li>Não é fácil, é constância. Tem mês bom e mês fraco</li>
+      <li>Uma história sua de verdade: o começo, um mês fraco ou algo que deu errado</li>
+      <li>Pra quem não é: quem quer ficar rica rapidinho</li>
+    </ul>
+    <div class="tech"><b>Técnica:</b> a "anti-promessa". Num mercado cheio de "ganhe R$ 1.000 por dia", quem fala a verdade se destaca. É aqui que ela decide que confia em você.</div>
+    <div class="bridge"><i>→</i><span>Ponte: <em>"e com o tempo eu entendi o que realmente faz alguém comprar"</em></span></div>
+  </div>
+
+  <div class="block">
+    <span class="num">4</span><span class="time">cerca de 1 minuto</span>
+    <h2>O meu jeito</h2>
+    <p class="why">Mostrar por que funciona</p>
+    <h3>O que precisa aparecer</h3>
+    <ul>
+      <li>Uma ideia só: o que mais vende é o que não parece propaganda</li>
+      <li>Um exemplo do seu dia a dia, como a garrafa de água gelada</li>
+      <li>Mostrar o que usa de verdade, falando do que é bom e do que não é</li>
+      <li>Os comentários da louça falando dos defeitos, e por que isso foi bom</li>
+    </ul>
+    <div class="tech"><b>Técnica:</b> uma ideia central e um exemplo concreto. Exemplo da vida real convence mais do que explicação.</div>
+    <p class="screen">stories com o "compre aqui" e os comentários da louça</p>
+    <div class="bridge"><i>→</i><span>Ponte: <em>"e é exatamente isso que eu quero te ensinar"</em></span></div>
+  </div>
+
+  <div class="block">
+    <span class="num">5</span><span class="time">cerca de 45 segundos</span>
+    <h2>O curso</h2>
+    <p class="why">Mostrar o caminho, não a lista de aulas</p>
+    <h3>O que precisa aparecer</h3>
+    <ul>
+      <li>A cabeça primeiro: o medo de começar e do que os outros vão pensar (fala da psicologia)</li>
+      <li>A primeira semana: do cadastro ao primeiro vídeo postado com link</li>
+      <li>Do zero até o perfil vendendo, tudo pelo celular</li>
+      <li>Você dá o pontapé e ela segue com as próprias pernas</li>
+    </ul>
+    <div class="tech"><b>Técnica:</b> fale do que ela vai conseguir fazer, não do nome dos módulos. "Na primeira semana você já posta o seu primeiro vídeo" vale mais que "módulo 2: primeiros passos".</div>
+    <p class="screen">a lista do curso aparecendo aos poucos</p>
+    <div class="bridge"><i>→</i><span>Ponte: <em>"agora, uma coisa importante, e eu prefiro ser sincera"</em></span></div>
+  </div>
+
+  <div class="block">
+    <span class="num">6</span><span class="time">cerca de 40 segundos</span>
+    <h2>Turma fundadora</h2>
+    <p class="why">Transformar o "ainda estou gravando" em vantagem</p>
+    <h3>O que precisa aparecer</h3>
+    <ul>
+      <li>Você está gravando o curso agora, junto com quem entrar</li>
+      <li>Quem entra já começa na hora com as primeiras aulas</li>
+      <li>A cada 15 dias, um encontro ao vivo, e as dúvidas viram aula</li>
+      <li>A garantia vale até 7 dias depois da última aula</li>
+    </ul>
+    <div class="tech"><b>Técnica:</b> transparência com motivo real. Quem entra agora participa da construção e paga menos. Não precisa inventar pressa.</div>
+  </div>
+
+  <div class="block">
+    <span class="num">7</span><span class="time">cerca de 20 segundos</span>
+    <h2>Convite</h2>
+    <p class="why">Um convite só, sem pressão</p>
+    <h3>O que precisa aparecer</h3>
+    <ul>
+      <li>Voltar à emoção do começo: se você sempre quis entender como eu faço</li>
+      <li>O caminho: "o link tá aqui embaixo"</li>
+      <li>Fechar do seu jeito: "te espero lá dentro, meu bem"</li>
+    </ul>
+    <div class="tech"><b>Técnica:</b> um pedido só e bem claro. <b>Você não precisa falar o preço:</b> a página mostra.</div>
+  </div>
+</section>
+
+<section style="background:var(--blush)">
+  <p class="tarja">Pra gravar tranquila</p>
+  <div class="tips">
+    <div class="tip"><b>Fala com uma pessoa só</b><span>Imagina uma seguidora específica e conversa com ela, como no story</span></div>
+    <div class="tip"><b>Grava em partes</b><span>Uma parte por vez. Errou, respira e repete só a frase. Eu junto tudo na edição</span></div>
+    <div class="tip"><b>Celular na altura dos olhos</b><span>Na vertical, com a luz da janela na sua frente</span></div>
+    <div class="tip"><b>Um lugar calmo</b><span>Sem barulho de fundo. O som importa mais que a imagem</span></div>
+    <div class="tip"><b>Não precisa ser perfeito</b><span>Seu jeito espontâneo é o que conecta. Se ficar natural, ficou certo</span></div>
+  </div>
+</section>
+
+<section>
+  <p class="tarja">Antes de apertar o rec</p>
+  <ul class="check">
+    <li>Li as 7 partes e sei a ordem</li>
+    <li>Pensei na minha história de verdade (parte 3)</li>
+    <li>Escolhi o exemplo do dia a dia (parte 4)</li>
+    <li>Celular carregado e com espaço</li>
+    <li>Luz na frente e sem barulho</li>
+  </ul>
+  <p class="muted" style="margin-top:16px">Depois de gravar, me manda os vídeos do jeito que saírem. Os cortes, as legendas e os prints na tela ficam comigo.</p>
+</section>
+
+<section class="end">
+  <p>Você já faz isso todo dia nos stories. Agora é só fazer com um caminho.</p>
+  <div class="sig">Dani</div>
+</section>
+</div>
+</body>
+</html>
