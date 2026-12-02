@@ -197,6 +197,20 @@ footer{background:var(--plum);color:#dccbd0;font-size:.72rem;padding:28px 24px;t
 .week ol{list-style:none}
 .week li{display:flex;gap:12px;align-items:baseline;padding:8px 0;border-top:1px dashed var(--line);font-size:.92rem}
 .week li b{flex:0 0 52px;font-size:.78rem;color:var(--rose-d)}
+.stats{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:12px}
+.stats span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:.78rem;color:var(--cocoa);white-space:nowrap}
+.stats b{color:var(--plum)}
+.proof{display:grid;grid-template-columns:118px 1fr;gap:16px;align-items:center;background:#fff;border-radius:20px;padding:12px;margin:16px 0 4px;box-shadow:0 10px 26px -18px rgba(58,31,43,.45)}
+.proof img{width:100%;max-width:100%;border-radius:12px;display:block}
+.proof p{margin:0 0 4px;font-size:.95rem}
+.proof b{font-family:var(--display);font-weight:400;font-size:1.35rem;color:var(--rose-d)}
+.proof span{display:block;font-size:.78rem;color:var(--cocoa);margin-top:4px;text-wrap:pretty}
+.cmts{display:grid;gap:12px}
+.cmt{background:#fff;border-radius:6px 20px 20px 20px;padding:16px 18px;box-shadow:0 8px 22px -16px rgba(58,31,43,.4)}
+.cmt p{margin:0;font-size:1rem;text-wrap:pretty}
+.cmt span{display:block;font-size:.78rem;color:var(--cocoa);margin-top:6px}
+.cmt.crit{background:#fff;border:1px dashed var(--line);margin-top:12px}
+.cmt-note{font-size:.8rem;color:var(--cocoa);text-align:center;margin-top:14px}
 .voltar{display:block;text-align:center;font-size:.85rem;color:#86656C;padding:calc(12px + env(safe-area-inset-top)) 0 6px;text-decoration:none;background:#3A1F2B;color:#F7A9C2}
 .sticky-cta{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
 </style>
@@ -238,6 +252,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}a,button{-webkit-tap-hi
     <span class="bubble"><i style="background:#D9CFF2"></i>Louça ❤️</span><br>
     <span class="bubble"><i style="background:#CFEDE0"></i>uma das melhores compras que já fiz 😍</span>
   </div>
+  <div class="stats"><span><b>23,7 mil</b> curtidas</span><span><b>823</b> comentários</span><span><b>6 mil</b> envios</span></div>
   <p class="thread-cap">Foi só pedir pra comentarem uma palavra. No curso eu te mostro tudo o que tem por trás disso.</p>
 
 
@@ -286,7 +301,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}a,button{-webkit-tap-hi
     <p>Sou formada em psicologia, então a gente começa pela parte que mais trava: a cabeça. Depois vem o resto, com calma e na prática.</p>
     <div class="sig">Sthe</div>
   </div>
-  <div class="gap"><b>Lacuna · prova</b>Print do Reel da louça + 3 a 5 prints de directs perguntando "como você faz"</div>
+  <div class="proof"><img src="img/louca-481-mil.jpg" alt="O vídeo da lava-louça no Instagram, com 481 mil visualizações"><div><p><b>481 mil</b> visualizações</p><p><b>23,7 mil</b> curtidas</p><p><b>823</b> comentários</p><span>o vídeo da lava-louça, no meu Instagram</span></div></div>
+  <div class="gap"><b>Lacuna · prova</b>3 a 5 prints de directs perguntando "como você faz"</div>
 </section>
 
 <!-- ============ O JEITO ============ -->
@@ -296,6 +312,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}a,button{-webkit-tap-hi
   <p>Outro dia eu tava tomando água e comentei que a garrafa deixa a água gelada desde o dia anterior. Na hora começou a chegar gente pedindo o link.</p>
   <p>A pessoa compra porque <b>confia em quem indicou</b>, então eu mostro o que uso aqui em casa e falo a verdade, inclusive quando não é perfeito.</p>
   <div class="truth"><p>No vídeo da louça teve gente apontando os defeitos dela nos comentários, e tudo bem, porque eu tinha mostrado a verdade desde o começo.</p></div>
+  <div class="cmt crit"><p>"Por este trabalho todo, eu juntaria um pouquinho mais e compraria uma midea de $1700..."</p><span>comentário no vídeo da louça · 409 curtidas</span></div>
   <p>É assim que a pessoa volta e compra de novo, e é isso que eu quero te ensinar.</p>
 </section>
 
@@ -405,7 +422,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}a,button{-webkit-tap-hi
 <section class="blush">
   <p class="kicker">O que vocês falam</p>
   <h2>O que dizem das minhas indicações</h2>
-  <div class="gap"><b>Lacuna · prova social</b>Agora: prints de comentários reais de seguidoras sobre achadinhos. Depois da turma fundadora: depoimentos das alunas, com autorização.</div>
+  <div class="cmts">
+    <div class="cmt"><p>"Eu tenho ela amo, me ajuda bastante no horário de almoço, minha xodó"</p><span>seguidora, no vídeo da lava-louça</span></div>
+    <div class="cmt"><p>"Só fala mal de lava louças quem não tem uma"</p><span>seguidora, no vídeo da lava-louça · 38 curtidas</span></div>
+  </div>
+  <p class="cmt-note">Comentários reais do meu Instagram. Depois da turma fundadora, aqui entram os depoimentos das alunas.</p>
 </section>
 
 <!-- ============ FAQ ============ -->
