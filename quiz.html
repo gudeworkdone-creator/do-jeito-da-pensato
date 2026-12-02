@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seu presente · Do Jeito da Pensato</title>
+<style>
+:root{
+  --paper:#FFF6F7;--blush:#F7DDE2;--rose:#E0457B;--rose-d:#B42D5C;--brand:#C2306A;--plum:#3A1F2B;--cocoa:#86656C;--line:#EFD3D9;--tarja:#FFF1BF;
+  --display:'Gloock',Georgia,serif;--script:'Allura',cursive;--body:'Figtree',system-ui,sans-serif;--tarjaf:'Lora',Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:linear-gradient(180deg,var(--blush) 0%,var(--paper) 60%);min-height:100%}
+body{font-family:var(--body);color:var(--plum);line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh;min-height:100svh}
+.page{max-width:460px;margin:0 auto;padding:calc(22px + env(safe-area-inset-top)) 20px calc(36px + env(safe-area-inset-bottom))}
+.brand{font-family:var(--script);color:var(--brand);-webkit-text-stroke:.5px var(--brand);font-size:min(2.3rem,9.5vw);text-align:center;white-space:nowrap;line-height:1.1}
+.bar{display:flex;gap:5px;margin:16px 0 26px}
+.bar i{flex:1;height:4px;border-radius:4px;background:rgba(58,31,43,.12);transition:background .4s}
+.bar i.on{background:var(--rose)}
+.step{display:none}
+.step.on{display:block;animation:entra .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes entra{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.tarja{display:table;font-family:var(--tarjaf);font-weight:500;background:var(--tarja);padding:4px 12px 5px;margin:0 0 14px -2px;transform:rotate(-1.4deg)}
+h1,h2{font-family:var(--display);font-weight:400;text-wrap:balance}
+h1{font-size:2rem;line-height:1.1;margin-bottom:12px}
+h2{font-size:1.6rem;line-height:1.15;margin-bottom:18px}
+p{text-wrap:pretty;margin-bottom:12px}
+.muted{color:var(--cocoa)}
+.photo{width:108px;height:108px;border-radius:50%;padding:4px;background:conic-gradient(from 200deg,#F9B35A,#E0457B,#C13584,#F9B35A);margin:4px auto 18px}
+.photo img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:3px solid var(--blush);display:block}
+.gift{background:#fff;border-radius:18px;padding:16px 18px;margin:16px 0;box-shadow:0 10px 26px -18px rgba(58,31,43,.45)}
+.gift b{font-family:var(--display);font-weight:400;font-size:1.2rem;display:block;margin-bottom:4px}
+.gift li{list-style:none;padding:3px 0 3px 22px;position:relative;font-size:.93rem}
+.gift li::before{content:"♥";position:absolute;left:2px;color:var(--rose);font-size:.85rem;top:4px}
+.opts{display:grid;gap:10px}
+.opt{appearance:none;width:100%;text-align:left;font:inherit;font-size:1.02rem;color:var(--plum);background:#fff;border:2px solid var(--line);border-radius:16px;padding:15px 16px;cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
+.opt:active{transform:scale(.99)}
+.opt.sel{border-color:var(--rose);background:#FFF0F4}
+.btn{display:flex;justify-content:center;align-items:center;width:100%;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:1.05rem;color:#fff;padding:17px 20px;border-radius:999px;margin-top:20px;text-decoration:none;text-align:center;background:linear-gradient(135deg,#EC5C90 0%,#D83C73 48%,#B42D5C 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 14px 28px -12px rgba(180,45,92,.75)}
+.btn[disabled]{opacity:.45;box-shadow:none;cursor:default}
+.btn.light{background:#fff;color:var(--rose-d);border:2px solid var(--rose);box-shadow:none}
+.opt:focus-visible,.btn:focus-visible,input:focus-visible,.back:focus-visible{outline:3px solid var(--plum);outline-offset:3px}
+.back{display:inline-block;background:none;border:0;font:inherit;font-size:.88rem;color:var(--cocoa);margin-top:14px;cursor:pointer;text-decoration:underline}
+label{display:block;font-size:.85rem;font-weight:700;margin:14px 0 6px}
+input[type=text],input[type=tel],input[type=email]{width:100%;font:inherit;font-size:16px;padding:14px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--plum)}
+input:focus{border-color:var(--rose);outline:none}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:.88rem;font-weight:400}
+.check input{width:20px;height:20px;accent-color:var(--rose);flex:0 0 auto;margin-top:2px}
+.privacy{font-size:.78rem;color:var(--cocoa);margin-top:12px}
+.err{color:var(--rose-d);font-size:.85rem;margin-top:8px;min-height:1.2em}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.result{text-align:center}
+.badge{display:inline-block;font-family:var(--display);font-size:1.15rem;padding:6px 16px;border-radius:999px;margin-bottom:14px}
+.badge.yes{background:var(--rose);color:#fff}
+.badge.no{background:#fff;color:var(--rose-d);border:2px solid var(--rose)}
+.result .note{background:#fff;border-radius:6px 20px 20px 20px;padding:16px 18px;text-align:left;margin:14px 0;box-shadow:0 10px 26px -18px rgba(58,31,43,.45)}
+.sig{font-family:var(--script);color:var(--rose);font-size:2rem;text-align:right;line-height:1}
+.small{font-size:.82rem;color:var(--cocoa);text-align:center;margin-top:12px}
+@media (prefers-reduced-motion:reduce){.step.on{animation:none}}
+</style>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F7DDE2">
+<meta name="format-detection" content="telephone=no">
+<link rel="preload" href="fonts/allura-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/gloock-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Gloock';font-style:normal;font-weight:400;font-display:block;src:url(fonts/gloock-400.woff2) format('woff2')}
+@font-face{font-family:'Allura';font-style:normal;font-weight:400;font-display:block;src:url(fonts/allura-400.woff2) format('woff2')}
+@font-face{font-family:'Lora';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/lora-500.woff2) format('woff2')}
+@font-face{font-family:'Lora';font-style:italic;font-weight:500;font-display:swap;src:url(fonts/lora-500-italic.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/figtree-var.woff2) format('woff2')}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}a,button{-webkit-tap-highlight-color:transparent}</style>
+</head>
+<body>
+<main class="page">
+  <div class="brand">Do Jeito da Pensato</div>
+  <div class="bar" id="bar" aria-hidden="true"></div>
+
+  <!-- abertura -->
+  <section class="step on" data-step="0">
+    <div class="photo"><img src="img/sthe.jpg" alt="Sthe"></div>
+    <span class="tarja">Um presente pra você 💖</span>
+    <h1>Kit inicial: 10 ideias de vídeos pra começar a vender</h1>
+    <p class="muted">Antes de te mandar, quero te conhecer um pouquinho. São 6 perguntas rápidas, só de tocar, e no final eu te digo com sinceridade se o meu curso faz sentido pra você agora.</p>
+    <div class="gift"><b>Dentro do kit</b><ul><li>10 ideias de vídeos fáceis de adaptar</li><li>Ganchos prontos pra testar</li><li>Checklist antes de publicar</li><li>Um mini desafio de 3 dias</li></ul></div>
+    <button class="btn" type="button" data-next>Começar</button>
+  </section>
+
+  <!-- perguntas -->
+  <section class="step" data-step="1" data-q="q1">
+    <h2>Você já compra na Shopee?</h2>
+    <div class="opts"><button class="opt" type="button">Sim, sempre</button><button class="opt" type="button">Às vezes</button><button class="opt" type="button">Quase nunca</button></div>
+    <button class="back" type="button" data-prev>voltar</button>
+  </section>
+
+  <section class="step" data-step="2" data-q="q2">
+    <h2>Você tem Instagram ou TikTok que pode usar pra mostrar produtos?</h2>
+    <div class="opts"><button class="opt" type="button">Sim, e eu posto</button><button class="opt" type="button">Tenho, mas tá parado</button><button class="opt" type="button">Não tenho</button></div>
+    <button class="back" type="button" data-prev>voltar</button>
+  </section>
+
+  <section class="step" data-step="3" data-q="q3">
+    <h2>Você tem 18 anos ou mais?</h2>
+    <div class="opts"><button class="opt" type="button">Sim</button><button class="opt" type="button">Não</button></div>
+    <button class="back" type="button" data-prev>voltar</button>
+  </section>
+
+  <section class="step" data-step="4" data-q="q4">
+    <h2>Quanto tempo por semana você consegue dedicar a isso?</h2>
+    <div class="opts"><button class="opt" type="button">Menos de 1 hora</button><button class="opt" type="button">De 1 a 3 horas</button><button class="opt" type="button">Mais de 3 horas</button></div>
+    <button class="back" type="button" data-prev>voltar</button>
+  </section>
+
+  <section class="step" data-step="5" data-q="q5">
+    <h2>O que você espera de começar com a Shopee?</h2>
+    <div class="opts"><button class="opt" type="button">Ganhar dinheiro rápido</button><button class="opt" type="button">Construir aos poucos, com constância</button><button class="opt" type="button">Ainda não sei, quero entender</button></div>
+    <button class="back" type="button" data-prev>voltar</button>
+  </section>
+
+  <section class="step" data-step="6" data-q="q6">
+    <h2>O que mais te trava hoje?</h2>
+    <div class="opts"><button class="opt" type="button">Não sei por onde começar</button><button class="opt" type="button">Vergonha de aparecer ou do que vão pensar</button><button class="opt" type="button">Falta de tempo</button><button class="opt" type="button">Medo de não dar certo</button></div>
+    <button class="back" type="button" data-prev>voltar</button>
+  </section>
+
+  <!-- contato -->
+  <section class="step" data-step="7">
+    <h2>Pra onde eu mando o seu presente?</h2>
+    <form id="form" novalidate>
+      <label for="nome">Seu nome</label>
+      <input id="nome" name="nome" type="text" autocomplete="name" required>
+      <label for="whatsapp">WhatsApp com DDD</label>
+      <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(14) 99999-9999" required>
+      <label for="email">Seu melhor e-mail</label>
+      <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required>
+      <div class="hp" aria-hidden="true"><label for="site">Não preencha</label><input id="site" name="site" type="text" tabindex="-1" autocomplete="off"></div>
+      <label class="check"><input id="aceite" type="checkbox"> Aceito receber mensagens da Sthe sobre o curso e novidades</label>
+      <p class="privacy">Seus dados ficam só com a Sthe e são usados pra falar com você sobre o curso. Você pode pedir pra sair quando quiser.</p>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" type="submit" id="enviar">Ver meu resultado</button>
+    </form>
+    <button class="back" type="button" data-prev>voltar</button>
+  </section>
+
+  <!-- resultado -->
+  <section class="step result" data-step="8">
+    <div id="res"></div>
+    <a class="btn" id="baixar" href="kit-inicial.pdf" target="_blank" rel="noopener">Baixar meu kit</a>
+    <p class="small" id="depois"></p>
+  </section>
+
+  <!-- final do "ainda não" -->
+  <section class="step result" data-step="9">
+    <span class="tarja" style="margin:0 auto 14px">Obrigada por responder 💖</span>
+    <h2>Seu kit abriu em outra aba</h2>
+    <p class="muted">Escolhe uma ideia, testa e me conta no grupo como foi. Quando fizer sentido pra você, o curso vai estar aqui.</p>
+    <p class="sig">Sthe</p>
+  </section>
+</main>
+
+<script>
+(function(){
+  var SCRIPT_URL = '{{SCRIPT_URL}}'; // endereço do Apps Script que grava na planilha
+  var steps=[].slice.call(document.querySelectorAll('.step')), bar=document.getElementById('bar');
+  var QTD=7, cur=0, ans={}, resultado='';
+  for(var i=0;i<QTD;i++){ bar.appendChild(document.createElement('i')); }
+  var origem=(new URLSearchParams(location.search).get('o')||'direto').slice(0,40);
+
+  function go(n){
+    steps.forEach(function(s){ s.classList.toggle('on', +s.dataset.step===n); });
+    [].forEach.call(bar.children,function(b,i){ b.classList.toggle('on', i<Math.min(n,QTD)); });
+    bar.style.visibility = n>=8 ? 'hidden' : 'visible';
+    cur=n; window.scrollTo(0,0);
+  }
+  document.querySelectorAll('[data-next]').forEach(function(b){ b.addEventListener('click',function(){ go(cur+1); }); });
+  document.querySelectorAll('[data-prev]').forEach(function(b){ b.addEventListener('click',function(){ go(Math.max(0,cur-1)); }); });
+
+  // respostas de toque
+  document.querySelectorAll('[data-q]').forEach(function(sec){
+    sec.querySelectorAll('.opt').forEach(function(o){
+      o.addEventListener('click',function(){
+        sec.querySelectorAll('.opt').forEach(function(x){ x.classList.remove('sel'); });
+        o.classList.add('sel'); ans[sec.dataset.q]=o.textContent.trim();
+        setTimeout(function(){ go(cur+1); }, 260);
+      });
+    });
+  });
+
+  function calcula(){
+    if(ans.q3==='Não') return {ok:false, motivo:'idade'};
+    if(ans.q5==='Ganhar dinheiro rápido') return {ok:false, motivo:'rapido'};
+    if(ans.q4==='Menos de 1 hora' && ans.q2==='Não tenho') return {ok:false, motivo:'tempo'};
+    return {ok:true};
+  }
+  var trava={
+    'Não sei por onde começar':'E se você não sabe por onde começar, o curso é exatamente esse caminho, do primeiro passo até o vídeo postado.',
+    'Vergonha de aparecer ou do que vão pensar':'E essa vergonha que você sente é a primeira coisa que a gente trabalha no curso, antes de qualquer link.',
+    'Falta de tempo':'E sobre o tempo: eu te mostro como aproveitar o que já acontece no seu dia, sem virar refém do celular.',
+    'Medo de não dar certo':'E o medo de não dar certo é normal. A gente vai com calma, testando, sem promessa mágica.'
+  };
+  var motivoTxt={
+    idade:'Pra ser afiliada da Shopee precisa ter 18 anos ou mais. Quando chegar a hora, vai ser um prazer te ensinar.',
+    rapido:'Eu não posso te prometer dinheiro rápido, e prefiro ser sincera com você. O que eu ensino é construir aos poucos, com constância.',
+    tempo:'Do jeito que está hoje, talvez seja difícil colocar em prática. E tudo bem, cada uma tem o seu momento.'
+  };
+
+  var form=document.getElementById('form'), err=document.getElementById('err');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var nome=form.nome.value.trim(), tel=form.whatsapp.value.replace(/\D/g,''), email=form.email.value.trim();
+    if(!nome){ err.textContent='Me conta o seu nome.'; form.nome.focus(); return; }
+    if(tel.length<10||tel.length>13){ err.textContent='Coloca o WhatsApp com DDD, só números.'; form.whatsapp.focus(); return; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ err.textContent='Confere o seu e-mail.'; form.email.focus(); return; }
+    if(!document.getElementById('aceite').checked){ err.textContent='Marca a caixinha pra eu poder falar com você.'; return; }
+    err.textContent='';
+    var r=calcula(); resultado=r.ok?'SIM':'AINDA NÃO';
+    var primeiro=nome.split(' ')[0];
+    var res=document.getElementById('res'), depois=document.getElementById('depois');
+    if(r.ok){
+      res.innerHTML='<span class="badge yes">Faz sentido pra você</span><h2>'+escapa(primeiro)+', o curso é pra você sim</h2><div class="note"><p>Você já tem o que precisa pra começar, e o curso te dá o caminho, do zero e na prática.</p><p style="margin:0">'+(trava[ans.q6]||'')+'</p></div>';
+      depois.textContent='Depois de baixar, eu te mostro o curso.';
+    } else {
+      res.innerHTML='<span class="badge no">Talvez ainda não</span><h2>'+escapa(primeiro)+', obrigada pela sinceridade</h2><div class="note"><p style="margin:0">'+motivoTxt[r.motivo]+'</p></div>';
+      depois.textContent='O kit é seu do mesmo jeito.';
+    }
+    envia({nome:nome,whatsapp:tel,email:email,aceite:'sim',resultado:resultado,q1:ans.q1,q2:ans.q2,q3:ans.q3,q4:ans.q4,q5:ans.q5,q6:ans.q6,origem:origem,site:form.site.value});
+    go(8);
+  });
+
+  document.getElementById('baixar').addEventListener('click',function(){
+    setTimeout(function(){ if(resultado==='SIM'){ location.href='curso.html'; } else { go(9); } }, 700);
+  });
+
+  function envia(dados){
+    if(!SCRIPT_URL || SCRIPT_URL.indexOf('{{')===0) return;
+    try{ fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(dados)}); }catch(e){}
+  }
+  function escapa(s){ return s.replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+})();
+</script>
+</body>
+</html>
