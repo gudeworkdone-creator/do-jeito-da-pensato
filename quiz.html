@@ -165,7 +165,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}a,button{-webkit-tap-hi
 
 <script>
 (function(){
-  var SCRIPT_URL = '{{SCRIPT_URL}}'; // endereço do Apps Script que grava na planilha
+  var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxqyXH0G035Rt70q2-Arc9XcwIKa4zA9fExQmL7MvoD7_-qDnlzYMvlZHneuZspqpnn/exec'; // endereço do Apps Script que grava na planilha
   var steps=[].slice.call(document.querySelectorAll('.step')), bar=document.getElementById('bar');
   var QTD=8, cur=0, ans={}, resultado='';
   for(var i=0;i<QTD;i++){ bar.appendChild(document.createElement('i')); }
@@ -230,7 +230,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}a,button{-webkit-tap-hi
       res.innerHTML='<span class="badge no">Talvez ainda não</span><h2>'+escapa(primeiro)+', obrigada pela sinceridade</h2><div class="note"><p style="margin:0">'+motivoTxt[r.motivo]+'</p></div>';
       depois.textContent='O kit é seu do mesmo jeito.';
     }
-    envia({nome:nome,whatsapp:tel,email:email,aceite:'sim',resultado:resultado,q1:ans.q1,q2:ans.q2,q3:ans.q3,q4:ans.q4,q5:ans.q5,q6:ans.q6,q7:ans.q7,origem:origem,site:form.site.value});
+    var telFmt = tel.length>=10 ? '('+tel.slice(0,2)+') '+tel.slice(2,tel.length-4)+'-'+tel.slice(-4) : tel;
+    envia({nome:nome,whatsapp:telFmt,email:email,aceite:'sim',resultado:resultado,q1:ans.q1,q2:ans.q2,q3:ans.q3,q4:ans.q4,q5:ans.q5,q6:ans.q6,q7:ans.q7,origem:origem,site:form.site.value});
     go(9);
   });
 
