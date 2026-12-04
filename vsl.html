@@ -15,7 +15,7 @@ h1{font-family:'Gloock',serif;font-weight:400;font-size:1.55rem;line-height:1.2;
 .lead{color:var(--cocoa);margin:0 0 18px;font-size:.95rem}
 .player{position:relative;border-radius:22px;overflow:hidden;background:#26141b;aspect-ratio:9/16;box-shadow:0 12px 30px rgba(58,31,43,.18)}
 video{width:100%;height:100%;object-fit:cover;display:block}
-.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(38,20,27,.55);color:#fff;border:0;cursor:pointer;font:inherit}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;padding-bottom:16%;background:linear-gradient(180deg,rgba(38,20,27,0) 45%,rgba(38,20,27,.7) 100%);color:#fff;border:0;cursor:pointer;font:inherit}
 .overlay .play{width:78px;height:78px;border-radius:50%;background:var(--rose);display:flex;align-items:center;justify-content:center;font-size:1.7rem;box-shadow:0 0 0 10px rgba(224,69,123,.3)}
 .overlay span{font-weight:600;font-size:1rem;max-width:80%}
 .overlay[hidden]{display:none}
@@ -37,7 +37,7 @@ video{width:100%;height:100%;object-fit:cover;display:block}
 
   <div class="player">
     <!-- Troque o arquivo aqui se o nome do vídeo mudar -->
-    <video id="v" src="video/vsl-primeiro-passo.mp4" playsinline preload="metadata"></video>
+    <video id="v" src="video/vsl-primeiro-passo.mp4" poster="video/capa-vsl.jpg" playsinline preload="metadata"></video>
     <button class="overlay" id="ov" type="button"><div class="play">▶</div><span id="ovt">Toque para assistir</span></button>
     <div class="bar"><i id="bar"></i></div>
   </div>
