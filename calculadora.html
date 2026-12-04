@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F7DDE2">
+<title>Calculadora de Comissão · Primeiro Passo</title>
+<style>
+@font-face{font-family:'Gloock';font-weight:400;font-display:block;src:url(fonts/gloock-400.woff2) format('woff2')}
+@font-face{font-family:'Allura';font-weight:400;font-display:block;src:url(fonts/allura-400.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-weight:400 800;font-display:swap;src:url(fonts/figtree-var.woff2) format('woff2')}
+:root{--paper:#FFF6F7;--blush:#F7DDE2;--rose:#E0457B;--rose-d:#B42D5C;--plum:#3A1F2B;--cocoa:#86656C;--line:#EFD3D9;--mint:#CFEDE0;
+--display:'Gloock',Georgia,serif;--script:'Allura',cursive;--body:'Figtree',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#EBDDE0;font-family:var(--body);color:var(--plum);line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+.page{max-width:480px;margin:0 auto;background:var(--paper);min-height:100vh;padding:28px 16px 48px}
+header{text-align:center;margin-bottom:22px}
+.script{font-family:var(--script);font-size:2rem;color:var(--rose-d);line-height:1}
+h1{font-family:var(--display);font-weight:400;font-size:1.9rem;line-height:1.1;margin-top:6px}
+.sub{color:var(--cocoa);font-size:.95rem;margin-top:8px}
+.tabs{display:flex;background:var(--blush);border-radius:999px;padding:4px;gap:4px;margin-bottom:18px}
+.tabs button{flex:1;border:0;background:transparent;font:inherit;font-weight:700;font-size:.9rem;padding:10px 8px;border-radius:999px;color:var(--plum);cursor:pointer}
+.tabs button[aria-selected=true]{background:#fff;color:var(--rose-d);box-shadow:0 2px 8px rgba(58,31,43,.08)}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px}
+.card h2{font-family:var(--display);font-weight:400;font-size:1.25rem;margin-bottom:4px}
+.hint{font-size:.82rem;color:var(--cocoa)}
+.prod{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.prod:first-of-type{border-top:0;margin-top:6px;padding-top:0}
+.prod .top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.prod .top input{flex:1;font-weight:700}
+.del{border:0;background:var(--paper);color:var(--cocoa);width:34px;height:34px;border-radius:50%;font-size:1.1rem;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+label{display:block;font-size:.72rem;font-weight:700;color:var(--cocoa);margin-bottom:4px}
+input{width:100%;font:inherit;font-size:1rem;color:var(--plum);border:1.5px solid var(--line);border-radius:12px;padding:10px;background:var(--paper)}
+input:focus{outline:none;border-color:var(--rose)}
+.each{font-size:.82rem;color:var(--cocoa);margin-top:8px}
+.each b{color:var(--plum)}
+.add{width:100%;border:1.5px dashed var(--rose);background:transparent;color:var(--rose-d);font:inherit;font-weight:700;padding:12px;border-radius:14px;margin-top:14px;cursor:pointer}
+.result{background:var(--blush);border-radius:18px;padding:18px;text-align:center}
+.result small{display:block;font-size:.85rem;color:var(--cocoa)}
+.result b{display:block;font-family:var(--display);font-weight:400;font-size:2.6rem;color:var(--rose);line-height:1.1;margin:4px 0}
+.fine{font-size:.76rem;color:var(--cocoa);margin-top:16px;line-height:1.45}
+.fine li{margin:4px 0 0 16px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="script">Do Jeito da Pensato</div>
+    <h1>Calculadora de comissão</h1>
+    <p class="sub">Pra você fazer as contas antes de escolher o que indicar</p>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="ganho">Quanto eu ganho</button>
+    <button role="tab" aria-selected="false" data-tab="meta">Minha meta</button>
+  </div>
+
+  <!-- QUANTO EU GANHO -->
+  <section id="ganho">
+    <div class="card">
+      <h2>Seus achadinhos</h2>
+      <p class="hint">Coloque o preço, a comissão que aparece no app e quantas vendas você imagina.</p>
+      <div id="lista"></div>
+      <button class="add" type="button" id="add">+ Adicionar outro achadinho</button>
+    </div>
+    <div class="result">
+      <small>Somando tudo, sua comissão seria de</small>
+      <b id="total">R$ 0,00</b>
+      <small id="totvendas">0 vendas</small>
+    </div>
+  </section>
+
+  <!-- MINHA META -->
+  <section id="meta" hidden>
+    <div class="card">
+      <h2>Quanto você quer ganhar?</h2>
+      <p class="hint">Pense num achadinho e veja quantas vendas dele chegam na sua meta.</p>
+      <div class="grid" style="margin-top:14px">
+        <div><label for="m-meta">Meta (R$)</label><input id="m-meta" type="number" inputmode="decimal" min="0" step="1" value="100"></div>
+        <div><label for="m-preco">Preço (R$)</label><input id="m-preco" type="number" inputmode="decimal" min="0" step="0.01" value="90"></div>
+        <div><label for="m-com">Comissão (%)</label><input id="m-com" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="8"></div>
+      </div>
+    </div>
+    <div class="result">
+      <small>Pra chegar na meta, são mais ou menos</small>
+      <b id="m-vendas">0</b>
+      <small id="m-cada">vendas desse achadinho</small>
+    </div>
+  </section>
+
+  <div class="fine">
+    <p><b>Antes de contar com esse dinheiro:</b></p>
+    <ul>
+      <li>É só uma conta. Ninguém pode garantir quantas vendas você vai fazer.</li>
+      <li>A comissão muda de produto pra produto e pode mudar com o tempo. Sempre confira no app da Shopee antes de indicar.</li>
+      <li>Se a pessoa cancelar ou devolver a compra, aquela comissão não entra.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+(function(){
+  var KEY='calc-pp-v1';
+  var brl=function(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})};
+  var num=function(el){var v=parseFloat(String(el.value).replace(',','.'));return isFinite(v)&&v>0?v:0};
+  var lista=document.getElementById('lista');
+  var dados;
+  try{dados=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  if(!dados||!dados.length)dados=[{n:'Meu primeiro achadinho',p:90,c:8,v:10}];
+
+  function salvar(){try{localStorage.setItem(KEY,JSON.stringify(dados))}catch(e){}}
+
+  function linha(d,i){
+    var w=document.createElement('div');w.className='prod';
+    w.innerHTML='<div class="top"><input aria-label="Nome do achadinho" data-k="n"><button class="del" type="button" aria-label="Remover">×</button></div>'+
+      '<div class="grid"><div><label>Preço (R$)</label><input type="number" inputmode="decimal" min="0" step="0.01" data-k="p"></div>'+
+      '<div><label>Comissão (%)</label><input type="number" inputmode="decimal" min="0" max="100" step="0.5" data-k="c"></div>'+
+      '<div><label>Vendas</label><input type="number" inputmode="numeric" min="0" step="1" data-k="v"></div></div>'+
+      '<p class="each"></p>';
+    w.querySelectorAll('input').forEach(function(inp){
+      inp.value=d[inp.dataset.k];
+      inp.addEventListener('input',function(){d[inp.dataset.k]=inp.dataset.k==='n'?inp.value:inp.value;calc();salvar()});
+    });
+    w.querySelector('.del').addEventListener('click',function(){
+      if(dados.length===1){dados[0]={n:'',p:0,c:0,v:0}}else{dados.splice(dados.indexOf(d),1)}
+      render();salvar();
+    });
+    return w;
+  }
+  function render(){lista.innerHTML='';dados.forEach(function(d,i){lista.appendChild(linha(d,i))});calc()}
+  function calc(){
+    var tot=0,vt=0;
+    lista.querySelectorAll('.prod').forEach(function(w,i){
+      var d=dados[i],p=parseFloat(d.p)||0,c=parseFloat(d.c)||0,v=Math.max(0,Math.floor(parseFloat(d.v)||0));
+      var porVenda=p*c/100;tot+=porVenda*v;vt+=v;
+      w.querySelector('.each').innerHTML='Cada venda: <b>'+brl(porVenda)+'</b> · '+v+(v===1?' venda':' vendas')+': <b>'+brl(porVenda*v)+'</b>';
+    });
+    document.getElementById('total').textContent=brl(tot);
+    document.getElementById('totvendas').textContent=vt+(vt===1?' venda':' vendas')+' no total';
+  }
+  document.getElementById('add').addEventListener('click',function(){dados.push({n:'Achadinho '+(dados.length+1),p:'',c:'',v:''});render();salvar();
+    var ins=lista.querySelectorAll('.prod');ins[ins.length-1].querySelector('input[data-k=p]').focus()});
+  render();
+
+  var mm=document.getElementById('m-meta'),mp=document.getElementById('m-preco'),mc=document.getElementById('m-com');
+  function meta(){
+    var porVenda=num(mp)*num(mc)/100,m=num(mm);
+    var out=document.getElementById('m-vendas'),cada=document.getElementById('m-cada');
+    if(!porVenda||!m){out.textContent='–';cada.textContent='preencha os três campos';return}
+    var n=Math.ceil(m/porVenda);
+    out.textContent=n.toLocaleString('pt-BR');
+    cada.textContent=(n===1?'venda':'vendas')+' desse achadinho · '+brl(porVenda)+' por venda';
+  }
+  [mm,mp,mc].forEach(function(e){e.addEventListener('input',meta)});meta();
+
+  document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-selected',x===b)});
+    document.getElementById('ganho').hidden=b.dataset.tab!=='ganho';
+    document.getElementById('meta').hidden=b.dataset.tab!=='meta';
+  })});
+})();
+</script>
+</body>
+</html>
