@@ -19,6 +19,8 @@ video{width:100%;height:100%;object-fit:cover;display:block}
 .overlay .play{width:78px;height:78px;border-radius:50%;background:var(--rose);display:flex;align-items:center;justify-content:center;font-size:1.7rem;box-shadow:0 0 0 10px rgba(224,69,123,.3)}
 .overlay span{font-weight:600;font-size:1rem;max-width:80%}
 .overlay[hidden]{display:none}
+/* no início a capa já tem o play desenhado: overlay invisível, só clicável */
+.overlay.start{background:none}.overlay.start .play,.overlay.start span{display:none}
 .bar{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.2)}
 .bar i{display:block;height:100%;width:0;background:var(--rose)}
 .hint{font-size:.8rem;color:var(--cocoa);margin:10px 0 0}
@@ -38,7 +40,7 @@ video{width:100%;height:100%;object-fit:cover;display:block}
   <div class="player">
     <!-- Troque o arquivo aqui se o nome do vídeo mudar -->
     <video id="v" src="video/vsl-primeiro-passo.mp4" poster="video/capa-vsl.jpg" playsinline preload="metadata"></video>
-    <button class="overlay" id="ov" type="button"><div class="play">▶</div><span id="ovt">Toque para assistir</span></button>
+    <button class="overlay start" id="ov" type="button" aria-label="Assistir ao vídeo"><div class="play">▶</div><span id="ovt">Toque para assistir</span></button>
     <div class="bar"><i id="bar"></i></div>
   </div>
   <p class="hint">Toque no vídeo pra pausar</p>
@@ -55,7 +57,7 @@ video{width:100%;height:100%;object-fit:cover;display:block}
   let max=0;
   try{max=+localStorage.getItem(KEY)||0}catch(e){}
   v.addEventListener('loadedmetadata',()=>{
-    if(max>1&&max<v.duration-1){v.currentTime=max;ovt.textContent='Continuar de onde parou'}
+    if(max>1&&max<v.duration-1){v.currentTime=max;ovt.textContent='Continuar de onde parou';ov.classList.remove('start')}
     check();
   });
   function check(){
@@ -65,7 +67,7 @@ video{width:100%;height:100%;object-fit:cover;display:block}
   ov.addEventListener('click',toggle);
   v.addEventListener('click',toggle);
   v.addEventListener('play',()=>{ov.hidden=true});
-  v.addEventListener('pause',()=>{if(!v.ended){ovt.textContent='Continuar assistindo';ov.hidden=false}});
+  v.addEventListener('pause',()=>{if(!v.ended){ovt.textContent='Continuar assistindo';ov.classList.remove('start');ov.hidden=false}});
   v.addEventListener('timeupdate',()=>{
     // não deixa pular pra frente
     if(v.currentTime>max+1.5){v.currentTime=max;return}
